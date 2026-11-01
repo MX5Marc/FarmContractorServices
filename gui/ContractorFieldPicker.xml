@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GUI onOpen="onOpen" onClose="onClose">
+  <GuiElement profile="newLayer" />
+  <Bitmap profile="dialogFullscreenBg" />
+  <Bitmap id="chPanel" profile="chFieldPanel" position="0 0" pivot="0.5 0.5" anchors="0.5 0.5 0.5 0.5">
+    <Bitmap profile="chFieldAccent" position="40px -22px" size="56px 3px" />
+    <Bitmap profile="chFieldCard" position="24px -142px" size="572px 663px" />
+    <Bitmap profile="chFieldCard" position="604px -142px" size="932px 663px" />
+    <Text profile="chFieldKicker" position="40px -120px" size="540px 22px" text="AVAILABLE FIELDS" />
+    <Text profile="chFieldTitle" position="40px -32px" size="1450px 48px" text="CHOOSE A FIELD" />
+    <Text profile="chFieldMuted" position="40px -92px" size="1450px 24px" text="Choose your field, then arrange the service, equipment and arrival." />
+    <Text id="selectionText" profile="chFieldHeading" position="620px -155px" size="900px 45px" />
+    <InGameMapPreview id="fieldMap" profile="chFieldMap" position="620px -210px" size="900px 530px" onDrawPostIngameMapHotspots="onDrawFieldMap" />
+    <Button id="fieldRow1" profile="chFieldRow" position="40px -155px" size="540px 60px" onClick="onClickField" focusInit="onOpen" />
+    <Button id="fieldRow2" profile="chFieldRow" position="40px -225px" size="540px 60px" onClick="onClickField" />
+    <Button id="fieldRow3" profile="chFieldRow" position="40px -295px" size="540px 60px" onClick="onClickField" />
+    <Button id="fieldRow4" profile="chFieldRow" position="40px -365px" size="540px 60px" onClick="onClickField" />
+    <Button id="fieldRow5" profile="chFieldRow" position="40px -435px" size="540px 60px" onClick="onClickField" />
+    <Button id="fieldRow6" profile="chFieldRow" position="40px -505px" size="540px 60px" onClick="onClickField" />
+    <Button id="fieldRow7" profile="chFieldRow" position="40px -575px" size="540px 60px" onClick="onClickField" />
+    <Button id="fieldRow8" profile="chFieldRow" position="40px -645px" size="540px 60px" onClick="onClickField" />
+    <Button id="prevButton" profile="chFieldButton" position="40px -745px" size="150px 44px" text="Previous" onClick="onClickPrevious" />
+    <Text id="pageText" profile="chFieldMuted" position="210px -752px" size="190px 32px" />
+    <Button id="nextButton" profile="chFieldButton" position="430px -745px" size="150px 44px" text="Next" onClick="onClickNext" />
+    <Button profile="chFieldButton" position="620px -755px" size="250px 44px" text="Farm overview" onClick="onClickOverview" />
+    <Button profile="chFieldButton" position="890px -755px" size="250px 44px" text="Zoom to field" onClick="onClickZoom" />
+    <Text id="statusText" profile="chFieldMuted" position="40px -811px" size="1450px 24px" />
+    <Button profile="chFieldButton" position="40px -845px" size="200px 40px" text="Back" onClick="onClickBack" />
+    <Button id="continueButton" profile="chFieldPrimary" position="1250px -845px" size="270px 40px" text="Continue booking" onClick="onClickContinue" />
+  </Bitmap>
+  <GuiProfiles>
+    <Profile name="chFieldMap" extends="fs25_aiSettingsIngameMap" with="anchorTopLeft" />
+    <Profile name="chFieldPanel" extends="baseReference" with="anchorMiddleCenter">
+      <size value="1600px 900px" />
+      <imageColor value="0.017 0.023 0.020 1" />
+      <imageSliceId value="gui.colorPreset" />
+    </Profile>
+    <Profile name="chFieldText" extends="fs25_textDefault" with="anchorTopLeft">
+      <textSize value="20px" />
+      <textColor value="0.82 0.86 0.81 1" />
+      <textLayoutMode value="truncate" />
+      <textVerticalAlignment value="top" />
+    </Profile>
+    <Profile name="chFieldTitle" extends="chFieldText" with="anchorTopLeft">
+      <textSize value="32px" />
+      <textBold value="true" />
+      <textColor value="0.95 0.97 0.94 1" />
+    </Profile>
+    <Profile name="chFieldHeading" extends="chFieldText" with="anchorTopLeft">
+      <textSize value="23px" />
+      <textBold value="true" />
+      <textColor value="0.95 0.97 0.94 1" />
+    </Profile>
+    <Profile name="chFieldDetails" extends="chFieldText" with="anchorTopLeft">
+      <textSize value="21px" />
+      <textMaxNumLines value="19" />
+      <textLineHeightScale value="1.08" />
+      <textLayoutMode value="truncate" />
+      <textMaxWidth value="900px" />
+    </Profile>
+    <Profile name="chFieldButton" extends="buttonBase" with="anchorTopLeft">
+      <handleFocus value="true" />
+      <textSize value="19px" />
+      <textColor value="0.82 0.86 0.81 1" />
+      <textFocusedColor value="1 1 1 1" />
+      <textSelectedColor value="$preset_fs25_colorMainDark" />
+      <textDisabledColor value="0.40 0.46 0.41 1" />
+      <textLayoutMode value="resize" />
+      <textMinSize value="16px" />
+      <imageColor value="0.06 0.10 0.065 1" />
+      <imageFocusedColor value="0.09 0.16 0.07 1" />
+      <imageHighlightedColor value="0.09 0.16 0.07 1" />
+      <imageSelectedColor value="$preset_fs25_colorMainHighlight" />
+      <imageDisabledColor value="0.023 0.029 0.024 1" />
+      <imageSliceId value="gui.colorPreset" />
+    </Profile>
+    <Profile name="chFieldRow" extends="chFieldButton" with="anchorTopLeft">
+      <textAlignment value="left" />
+      <textOffset value="14px 0px" />
+      <textFocusedOffset value="14px 0px" />
+      <textSelectedOffset value="14px 0px" />
+      <textHighlightedOffset value="14px 0px" />
+      <textMaxNumLines value="2" />
+      <textMaxWidth value="550px" />
+      <textSize value="19px" />
+      <textLayoutMode value="truncate" />
+      <imageColor value="0.023 0.029 0.024 1" />
+    </Profile>
+    <Profile name="chFieldCard" extends="baseReference" with="anchorTopLeft">
+      <imageSliceId value="gui.colorPreset" />
+      <imageColor value="0.032 0.044 0.036 1" />
+      <handleFocus value="false" />
+    </Profile>
+    <Profile name="chFieldAccent" extends="chFieldCard" with="anchorTopLeft">
+      <imageColor value="$preset_fs25_colorMainHighlight" />
+    </Profile>
+    <Profile name="chFieldMuted" extends="chFieldText" with="anchorTopLeft">
+      <textColor value="0.62 0.69 0.64 1" />
+      <textSize value="18px" />
+    </Profile>
+    <Profile name="chFieldKicker" extends="chFieldMuted" with="anchorTopLeft">
+      <textSize value="15px" />
+      <textUpperCase value="true" />
+      <textBold value="true" />
+    </Profile>
+    <Profile name="chFieldPrimary" extends="chFieldButton" with="anchorTopLeft">
+      <imageColor value="0.09 0.16 0.07 1" />
+      <textBold value="true" />
+    </Profile>
+  </GuiProfiles>
+</GUI>

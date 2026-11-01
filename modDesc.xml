@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<modDesc descVersion="110">
+    <author>Derwen Modding</author>
+    <version>3.0.2.0</version>
+    <title>
+        <en>Farm Contractor Services</en>
+        <de>Farm Contractor Services</de>
+    </title>
+    <description>
+        <en>
+3.0.2.0 - RFF INVOICE INTEGRATION
+
+With RFF 1.12.1.0, contractor service charges are payable through Farm Business > Invoices rather than upfront. Fuel/DEF and waiting surcharges are billed separately; repeated surcharges combine within the same game month. Standalone cash billing remains available. Native seed, fertiliser and lime purchases remain immediate.
+
+Farm Contractor Services - Community Release
+Formerly Contractor Harvesting. By Derwen Modding.
+
+Book agricultural contractors through the Contractor Office, with field-map selection, advance bookings from today up to seven days ahead, and up to two crews working simultaneously.
+
+Services include combine and maize forage harvesting, cultivation, ploughing, sowing, fertiliser and lime spreading, mowing, windrowing and experimental square baling. Book mowing &gt; windrowing &gt; baling as one linked order, or book services separately.
+
+Choose equipment to suit the field, including compact front-mounted mowing or the 9.95 m Krone BiG M 450 with broad spreading. Harvesting offers equipment sizes, straw options, work speeds and optional support equipment. Set the harvester unloading threshold to 65%, 75% or 85% in game settings.
+
+Manage active jobs, queued bookings and hired equipment in the redesigned Office. Pause/retry controls, saved-job recovery and a ground-material preview help manage fieldwork. Optional Realistic Farm Finance tenancy access and Derwen Mobile Phone notifications are supported.
+
+Single-player only. Baling is experimental: field shape, trees and AI turning space affect results, and manual cleanup may be needed. The swath preview displays ground material; it does not itself steer the baler. Bales remain on the field; wrapping and bale collection are not included.
+
+Default arrival-point shortcut: Right Shift + Right Ctrl + H.</en>
+        <de>Farm Contractor Services - Community-Version
+Ehemals Contractor Harvesting. Von Derwen Modding.
+
+Buche landwirtschaftliche Lohnarbeiten im Contractor Office. Wähle Felder auf der Karte, plane Einsätze für heute oder bis zu sieben Tage im Voraus und lasse bis zu zwei Teams gleichzeitig arbeiten.
+
+Leistungen: Getreideernte, Maishäckseln, Grubbern, Pflügen, Säen, Düngen, Kalken, Mähen, Schwaden und experimentelles Pressen von Quaderballen. Mähen &gt; Schwaden &gt; Ballenpressen kann als zusammenhängender Auftrag gebucht werden.
+
+Wähle passende Maschinen, darunter einen kompakten Frontmäher oder den Krone BiG M 450 mit 9,95 m Arbeitsbreite und Breitablage. Für die Ernte stehen verschiedene Maschinengrößen, Strohoptionen, Arbeitsgeschwindigkeiten und optionale Begleitfahrzeuge bereit. Der Entladestopp lässt sich in den Spieleinstellungen auf 65%, 75% oder 85% setzen.
+
+Verwalte laufende Aufträge, Buchungen und Mietgeräte. Pausieren, erneutes Starten, Wiederaufnahme gespeicherter Aufträge und eine Vorschau des Bodenmaterials unterstützen die Arbeit. Optionale Integration mit Realistic Farm Finance für Pachtflächen und Derwen Mobile Phone für Benachrichtigungen.
+
+Nur Einzelspieler. Ballenpressen ist experimentell: Feldform, Bäume und Platz zum Wenden beeinflussen das Ergebnis; manuelle Nacharbeit kann nötig sein. Die Schwadvorschau zeigt Bodenmaterial, steuert den Ballenpresser aber nicht selbst. Ballen bleiben auf dem Feld; Wickeln und Ballensammeln sind nicht enthalten.
+
+Standard-Tastenkombination für den Ankunftspunkt: Rechte Umschalttaste + Rechte Strg-Taste + H.</de>
+    </description>
+    <multiplayer supported="false" />
+    <iconFilename>icon_ContractorHarvesting.dds</iconFilename>
+    <l10n filenamePrefix="translations/l10n" />
+    <extraSourceFiles>
+        <sourceFile filename="src/ContractorHarvesting.lua" />
+        <sourceFile filename="src/ContractorHarvestService.lua" />
+        <sourceFile filename="src/ContractorBookingAccess.lua" />
+        <sourceFile filename="src/ContractorScheduling.lua" />
+        <sourceFile filename="src/ContractorWorkOrders.lua" />
+        <sourceFile filename="src/ContractorPersistence.lua" />
+        <sourceFile filename="src/ContractorRecovery.lua" />
+        <sourceFile filename="src/ContractorDriveDiagnostics.lua" />
+        <sourceFile filename="src/ContractorCourseRecovery.lua" />
+        <sourceFile filename="src/ContractorRecoveryControls.lua" />
+        <sourceFile filename="src/ContractorCourseBatchFix.lua" />
+        <sourceFile filename="src/ContractorServices.lua" />
+        <sourceFile filename="src/ContractorEquipmentClaims.lua" />
+        <sourceFile filename="src/ContractorSupportLifecycle.lua" />
+        <sourceFile filename="src/ContractorHireRecords.lua" />
+        <sourceFile filename="src/ContractorGameSettings.lua" />
+        <sourceFile filename="src/ContractorHirePersistence.lua" />
+        <sourceFile filename="src/ContractorHireDispatch.lua" />
+        <sourceFile filename="src/ContractorParallelWorkers.lua" />
+        <sourceFile filename="src/ContractorParallelPersistence.lua" />
+        <sourceFile filename="src/ContractorRestoredUnload.lua" />
+        <sourceFile filename="src/ContractorParallelSupport.lua" />
+        <sourceFile filename="src/ContractorOffice.lua" />
+        <sourceFile filename="src/ContractorOfficeScreen.lua" />
+        <sourceFile filename="src/ContractorAppointments.lua" />
+        <sourceFile filename="src/ContractorCultivation.lua" />
+        <sourceFile filename="src/ContractorPloughing.lua" />
+        <sourceFile filename="src/ContractorMapPreviewLifecycle.lua" />
+        <sourceFile filename="src/ContractorFieldPicker.lua" />
+        <sourceFile filename="src/ContractorSowing.lua" />
+        <sourceFile filename="src/ContractorFertilising.lua" />
+        <sourceFile filename="src/ContractorLiming.lua" />
+        <sourceFile filename="src/ContractorMowing.lua" />
+        <sourceFile filename="src/ContractorWindrowing.lua" />
+        <sourceFile filename="src/ContractorBaling.lua" />
+        <sourceFile filename="src/ContractorGrassChain.lua" />
+        <sourceFile filename="src/ContractorLinkedRoute.lua" />
+        <sourceFile filename="src/ContractorWaypointPath.lua" />
+        <sourceFile filename="src/ContractorWaypointBaling.lua" />
+        <sourceFile filename="src/ContractorSwathScan.lua" />
+        <sourceFile filename="src/ContractorSwathPreview.lua" />
+    </extraSourceFiles>
+    <storeItems>
+        <storeItem xmlFilename="vehicles/contractorSquareBaler.xml" />
+    </storeItems>
+</modDesc>

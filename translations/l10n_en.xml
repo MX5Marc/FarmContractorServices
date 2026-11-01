@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<l10n>
+    <texts>
+        <text name="ch_msg_hired" text="Contractor harvester hired for %s." />
+        <text name="ch_msg_loaded" text="Contractor harvester arrived and is starting work." />
+        <text name="ch_msg_finished" text="Contractor harvesting job finished." />
+        <text name="ch_msg_full" text="Contractor harvester is full and waiting to unload." />
+        <text name="ch_title_quote" text="Farm Contractor Services Quote" />
+        <text name="ch_option_hire" text="Hire" />
+        <text name="ch_option_cancel" text="Cancel" />
+        <text name="ch_title_booking" text="Contractor Booking" />
+        <text name="ch_msg_booked" text="Contractor booked for %s." />
+        <text name="ch_msg_arrived" text="Contractor has arrived and is preparing to start work." />
+        <text name="ch_msg_bookingCancelled" text="Contractor booking cancelled." />
+        <text name="ch_title_supportEquipment" text="Support equipment" />
+        <text name="ch_msg_supportReady" text="Hired support equipment has been delivered." />
+        <text name="ch_msg_supportReturned" text="Hired support equipment returned." />
+        <text name="ch_msg_hireSpawnSet" text="Contractor spawn point set." />
+        <text name="ch_msg_hireSpawnCleared" text="Contractor spawn point cleared." />
+        <text name="button_contractorHarvesting" text="Hire contractor" />
+    </texts>
+</l10n>
