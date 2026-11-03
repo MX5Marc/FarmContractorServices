@@ -93,6 +93,7 @@ function root:updateActiveBooking(dt)
                     local message = "Move vehicles away from the hire delivery point to allow this equipment to arrive."
                     if booking.blockedReason ~= message then self:showContractorUiMessage(message) end
                     booking.blockedReason = message
+                    self:recordDispatchGate("DELIVERY_AREA_BLOCKED", booking)
                     return
                 end
             end

@@ -55,6 +55,7 @@ function ContractorHarvesting:startContractorFromBooking(booking)
     if self.persistenceRecoveryError ~= nil or self.restoredActiveContractor ~= nil
         or self.restoredReturningEquipment ~= nil or #(self.deferredRecoveryOperations or {}) > 0 then return false end
     if not self:claimOperationSupport(booking) then
+        self:recordDispatchGate("SUPPORT_CLAIM", booking)
         booking.blockedReason = "Waiting for hired equipment to become available"
         return false
     end
@@ -68,6 +69,7 @@ local updateBooking = ContractorHarvesting.updateActiveBooking
 function ContractorHarvesting:updateActiveBooking(dt)
     if self.activeBooking ~= nil and not self:canDispatchWithCurrentSupport(self.activeBooking) then
         self.activeBooking.blockedReason = "Waiting for hired equipment to become available"
+        self:recordDispatchGate("DISPATCH_CONSTRAINT", self.activeBooking)
         return
     end
     updateBooking(self, dt)
