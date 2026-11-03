@@ -3,9 +3,11 @@
   <GuiElement profile="newLayer" />
   <Bitmap profile="dialogFullscreenBg" />
   <Bitmap id="chPanel" profile="chSwathPanel" position="0 0" pivot="0.5 0.5" anchors="0.5 0.5 0.5 0.5">
-    <Bitmap profile="chSwathAccent" position="40px -22px" size="56px 3px" />
-    <Bitmap profile="chSwathCard" position="24px -162px" size="1552px 550px" />
-    <Bitmap profile="chSwathCard" position="24px -724px" size="1552px 99px" />
+    <Bitmap profile="chSwathAccent" position="40px -22px" size="96px 3px" />
+    <Bitmap profile="chSwathBorder" position="24px -162px" size="1552px 550px" />
+    <Bitmap profile="chSwathCard" position="25px -163px" size="1550px 548px" />
+    <Bitmap profile="chSwathBorder" position="24px -724px" size="1552px 99px" />
+    <Bitmap profile="chSwathCard" position="25px -725px" size="1550px 97px" />
     <Text profile="chSwathTitle" position="40px -30px" size="1500px 45px" text="SWATH PREVIEW" />
     <Text id="selectionText" profile="chSwathHeading" position="40px -85px" size="1500px 36px" />
     <Text profile="chSwathMuted" position="40px -130px" size="1500px 32px" text="Orange: main swaths     Grey: faint material     Cyan: field boundary" />
@@ -20,24 +22,24 @@
     <Profile name="chSwathMap" extends="fs25_aiSettingsIngameMap" with="anchorTopLeft" />
     <Profile name="chSwathPanel" extends="baseReference" with="anchorMiddleCenter">
       <size value="1600px 900px" />
-      <imageColor value="0.017 0.023 0.020 1" />
+      <imageColor value="0.018500 0.024158 0.034340 1" />
       <imageSliceId value="gui.colorPreset" />
     </Profile>
     <Profile name="chSwathText" extends="fs25_textDefault" with="anchorTopLeft">
       <textSize value="20px" />
-      <textColor value="0.82 0.86 0.81 1" />
+      <textColor value="0.887923 0.871367 0.822786 1" />
       <textLayoutMode value="truncate" />
       <textVerticalAlignment value="top" />
     </Profile>
     <Profile name="chSwathTitle" extends="chSwathText" with="anchorTopLeft">
       <textSize value="32px" />
       <textBold value="true" />
-      <textColor value="0.95 0.97 0.94 1" />
+      <textColor value="0.96 0.95 0.91 1" />
     </Profile>
     <Profile name="chSwathHeading" extends="chSwathText" with="anchorTopLeft">
       <textSize value="23px" />
       <textBold value="true" />
-      <textColor value="0.95 0.97 0.94 1" />
+      <textColor value="0.96 0.95 0.91 1" />
     </Profile>
     <Profile name="chSwathDetails" extends="chSwathText" with="anchorTopLeft">
       <textSize value="21px" />
@@ -49,18 +51,19 @@
     <Profile name="chSwathButton" extends="buttonBase" with="anchorTopLeft">
       <handleFocus value="true" />
       <textSize value="19px" />
-      <textColor value="0.82 0.86 0.81 1" />
-      <textFocusedColor value="1 1 1 1" />
-      <textSelectedColor value="$preset_fs25_colorMainDark" />
-      <textDisabledColor value="0.40 0.46 0.41 1" />
+      <textColor value="0.887923 0.871367 0.822786 1" />
+      <textFocusedColor value="0.887923 0.871367 0.822786 1" />
+      <textSelectedColor value="0.462077 0.693872 0.036889 1" />
+      <textDisabledColor value="0.40 0.44 0.50 1" />
       <textLayoutMode value="resize" />
       <textMinSize value="16px" />
-      <imageColor value="0.06 0.10 0.065 1" />
-      <imageFocusedColor value="0.09 0.16 0.07 1" />
-      <imageHighlightedColor value="0.09 0.16 0.07 1" />
-      <imageSelectedColor value="$preset_fs25_colorMainHighlight" />
-      <imageDisabledColor value="0.023 0.029 0.024 1" />
+      <imageColor value="0.034340 0.048172 0.064803 1" />
+      <imageFocusedColor value="0.064803 0.095307 0.116971 1" />
+      <imageHighlightedColor value="0.064803 0.095307 0.116971 1" />
+      <imageSelectedColor value="0.034340 0.048172 0.064803 1" />
+      <imageDisabledColor value="0.011612 0.015996 0.024158 1" />
       <imageSliceId value="gui.colorPreset" />
+      <textFocusedSelectedColor value="0.462077 0.693872 0.036889 1" />
     </Profile>
     <Profile name="chSwathRow" extends="chSwathButton" with="anchorTopLeft">
       <textAlignment value="left" />
@@ -72,18 +75,18 @@
       <textMaxWidth value="550px" />
       <textSize value="19px" />
       <textLayoutMode value="truncate" />
-      <imageColor value="0.023 0.029 0.024 1" />
+      <imageColor value="0.011612 0.015996 0.024158 1" />
     </Profile>
     <Profile name="chSwathCard" extends="baseReference" with="anchorTopLeft">
       <imageSliceId value="gui.colorPreset" />
-      <imageColor value="0.032 0.044 0.036 1" />
+      <imageColor value="0.043735 0.061246 0.088656 1" />
       <handleFocus value="false" />
     </Profile>
     <Profile name="chSwathAccent" extends="chSwathCard" with="anchorTopLeft">
-      <imageColor value="$preset_fs25_colorMainHighlight" />
+      <imageColor value="0.462077 0.693872 0.036889 1" />
     </Profile>
     <Profile name="chSwathMuted" extends="chSwathText" with="anchorTopLeft">
-      <textColor value="0.62 0.69 0.64 1" />
+      <textColor value="0.496933 0.539479 0.610496 1" />
       <textSize value="18px" />
     </Profile>
     <Profile name="chSwathKicker" extends="chSwathMuted" with="anchorTopLeft">
@@ -92,8 +95,11 @@
       <textBold value="true" />
     </Profile>
     <Profile name="chSwathPrimary" extends="chSwathButton" with="anchorTopLeft">
-      <imageColor value="0.09 0.16 0.07 1" />
+      <imageColor value="0.0865 0.122139 0.171441 1" />
       <textBold value="true" />
+    </Profile>
+    <Profile name="chSwathBorder" extends="chSwathCard" with="anchorTopLeft">
+      <imageColor value="0.0865 0.122139 0.171441 1" />
     </Profile>
   </GuiProfiles>
 </GUI>
