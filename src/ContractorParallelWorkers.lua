@@ -132,7 +132,13 @@ function root:updateActiveBooking(dt)
     if self ~= root or self.persistenceRecoveryError ~= nil or occupied(self.parallelWorker)
         or self.activeJob == nil or not self:isParallelFieldwork(self.activeJob)
         or self.restoredActiveContractor ~= nil or self.restoredReturningEquipment ~= nil
-        or #(self.deferredRecoveryOperations or {}) > 0 then return end
+        or #(self.deferredRecoveryOperations or {}) > 0 then
+        if self == root then self._dispatchSecondaryGate = occupied(self.parallelWorker) and "SECONDARY_OCCUPIED"
+            or ((self.persistenceRecoveryError ~= nil or self.restoredActiveContractor ~= nil or self.restoredReturningEquipment ~= nil or #(self.deferredRecoveryOperations or {}) > 0) and "RECOVERY_PENDING"
+            or (self.activeJob == nil and "PRIMARY_NOT_WORKING" or "PRIMARY_SERVICE_NOT_PARALLEL")) end
+        return
+    end
+    self._dispatchSecondaryGate = "NO_ELIGIBLE_CANDIDATE"
     -- Only due bookings occupy the second runtime. Future orders stay visible
     -- in the one shared queue and retain their existing cancellation behaviour.
     for index, booking in ipairs(self.queuedBookings) do
@@ -141,6 +147,7 @@ function root:updateActiveBooking(dt)
             local worker = self.parallelWorker or self:createParallelWorker()
             self.parallelWorker = worker
             worker.activeBooking = table.remove(self.queuedBookings, index)
+            self._dispatchSecondaryGate = "SELECTED"
             worker:updateActiveBooking(dt)
             -- Keep an arriving booking with its private runtime while support loads.
             self:refreshWorkOrders()

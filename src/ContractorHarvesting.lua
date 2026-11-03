@@ -1911,18 +1911,22 @@ function ContractorHarvesting:cancelBookingAfterSupportDeliveryFailure(booking, 
 end
 
 function ContractorHarvesting:updateActiveBooking(dt)
-    if self.persistenceRecoveryError ~= nil or #(self.deferredRecoveryOperations or {}) > 0 then return end
+    if self.persistenceRecoveryError ~= nil or #(self.deferredRecoveryOperations or {}) > 0 then self:recordDispatchGate("RECOVERY_PENDING"); return end
     for _, queued in ipairs(self.queuedBookings) do self:refreshBookingRemainingTime(queued) end
-    if self.activeJob ~= nil or self.restoredActiveContractor ~= nil or self.restoredReturningEquipment ~= nil then return end
+    if self.activeJob ~= nil or self.restoredActiveContractor ~= nil or self.restoredReturningEquipment ~= nil then
+        self:recordDispatchGate(self.activeJob ~= nil and "JOB_OCCUPIED" or "RECOVERY_PENDING"); return
+    end
     if self.activeBooking == nil then
         local nextIndex = self:selectNextBookingIndex(self.supportReturnState ~= nil)
         local candidate = nextIndex ~= nil and self.queuedBookings[nextIndex] or nil
         if candidate ~= nil and self:canDispatchWithCurrentSupport(candidate) then
             self.activeBooking = table.remove(self.queuedBookings, nextIndex)
+            self:recordDispatchGate("SELECTED", self.activeBooking)
         end
     end
     local booking = self.activeBooking
     if booking == nil then
+        self:recordDispatchGate("NO_ELIGIBLE_CANDIDATE")
         return
     end
 
@@ -1931,6 +1935,7 @@ function ContractorHarvesting:updateActiveBooking(dt)
     end
 
     if not self:canHireOnField(self:getFieldByIdOrIndex(booking.fieldIdOrIndex), booking.farmId) then
+        self:recordDispatchGate("FIELD_ACCESS", booking)
         if booking.blockedReason == nil then
             booking.blockedReason = "Field access is unavailable. Booking and queue retained; restore access or cancel this booking for a full refund."
             Logging.info("[ContractorHarvesting] Booking #%s paused: farmland=%s farm=%s access unavailable", tostring(booking.bookingId), tostring(booking.fieldIdOrIndex), tostring(booking.farmId))
@@ -1939,19 +1944,22 @@ function ContractorHarvesting:updateActiveBooking(dt)
         return
     end
     booking.blockedReason = nil
-    if booking.restoredSupportAdoptionPending then return end
+    if booking.restoredSupportAdoptionPending then self:recordDispatchGate("SUPPORT_ADOPTION_PENDING", booking); return end
     if self.hiredSupportEquipment ~= nil and self.hiredSupportEquipment.loadFailed then
+        self:recordDispatchGate("SUPPORT_LOAD_FAILED", booking)
         self:cancelBookingAfterSupportDeliveryFailure(booking, "Support vehicle failed to load")
         return
     end
-    if self.hiredSupportEquipment ~= nil and (self.hiredSupportEquipment.pendingLoads or 0) > 0 then return end
+    if self.hiredSupportEquipment ~= nil and (self.hiredSupportEquipment.pendingLoads or 0) > 0 then self:recordDispatchGate("SUPPORT_LOADING", booking); return end
     self:refreshBookingRemainingTime(booking)
+    self:recordDispatchGate((booking.remainingDelayMs or 0) > 0 and "WAITING_APPOINTMENT" or "READY", booking)
 
     if self:bookingHasSupportPackage(booking) and self.hiredSupportEquipment == nil and booking.restoredSupportAdoptionPending ~= true then
         local leadMs = self.SUPPORT_DELIVERY_LEAD_MS or self.MS_PER_INGAME_HOUR or 3600000
         if (booking.remainingDelayMs or 0) <= leadMs then
             local ok, reason = self:deliverSupportEquipmentForBooking(booking)
             if not ok then
+                self:recordDispatchGate("SUPPORT_DELIVERY_FAILED", booking)
                 self:cancelBookingAfterSupportDeliveryFailure(booking, reason)
                 return
             end
@@ -1962,17 +1970,20 @@ function ContractorHarvesting:updateActiveBooking(dt)
         if self:bookingHasSupportPackage(booking) and self.hiredSupportEquipment == nil and booking.restoredSupportAdoptionPending ~= true then
             local ok, reason = self:deliverSupportEquipmentForBooking(booking)
             if not ok then
+                self:recordDispatchGate("SUPPORT_DELIVERY_FAILED", booking)
                 self:cancelBookingAfterSupportDeliveryFailure(booking, reason)
                 return
             end
         end
 
-        if self.hiredSupportEquipment ~= nil and (self.hiredSupportEquipment.pendingLoads or 0) > 0 then return end
+        if self.hiredSupportEquipment ~= nil and (self.hiredSupportEquipment.pendingLoads or 0) > 0 then self:recordDispatchGate("SUPPORT_LOADING", booking); return end
         if self.hiredSupportEquipment ~= nil and self:bookingHasSupportPackage(booking) then
             self.hiredSupportEquipment.reservedForBookingId = nil
             self.hiredSupportEquipment.currentBookingId = booking.bookingId
         end
-        self:startContractorFromBooking(booking)
+        if not self:startContractorFromBooking(booking) and self._dispatchGate ~= "SUPPORT_CLAIM" and self._dispatchGate ~= "START_FAILED" then
+            self:recordDispatchGate("START_REJECTED", booking)
+        end
     end
 end
 

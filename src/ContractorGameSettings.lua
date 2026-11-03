@@ -19,6 +19,20 @@ function ContractorHarvesting:updateUnloadGameSetting(frame)
     if not self.unloadGameSettingEnabled then return end
     local layout, template = frame.gameSettingsLayout, frame.multiFuelUsage
     if layout == nil or template == nil or template.parent == nil then return end
+    -- Native section headers delimit grouping and reset alternating row colours.
+    if frame.chContractorSettingsHeader == nil then
+        local headerTemplate
+        for _, element in ipairs(layout.elements) do
+            if element.name == "sectionHeader" and element.profile == "fs25_settingsSectionHeader" then
+                headerTemplate = element
+                break
+            end
+        end
+        if headerTemplate == nil then return end
+        local header = headerTemplate:clone(layout, false, true)
+        header:setText("Farm Contractor Services")
+        frame.chContractorSettingsHeader = header
+    end
     local row = frame.chContractorUnloadRow
     if row == nil then
         -- Use the native settings row, including arrows, tooltip and focus
@@ -91,6 +105,11 @@ function ContractorHarvesting:deleteMap()
     if frame ~= nil and frame.chContractorUnloadRow ~= nil then
         frame.chContractorUnloadRow:delete()
         frame.chContractorUnloadRow = nil
+        frame.gameSettingsLayout:invalidateLayout()
+    end
+    if frame ~= nil and frame.chContractorSettingsHeader ~= nil then
+        frame.chContractorSettingsHeader:delete()
+        frame.chContractorSettingsHeader = nil
         frame.gameSettingsLayout:invalidateLayout()
     end
     self.unloadGameSettingsFrame = nil

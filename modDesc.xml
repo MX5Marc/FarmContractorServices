@@ -86,6 +86,8 @@ Standard-Tastenkombination für den Ankunftspunkt: Rechte Umschalttaste + Rechte
         <sourceFile filename="src/ContractorWaypointBaling.lua" />
         <sourceFile filename="src/ContractorSwathScan.lua" />
         <sourceFile filename="src/ContractorSwathPreview.lua" />
+        <sourceFile filename="src/ContractorDispatchDiagnostics.lua" />
+        <sourceFile filename="src/ContractorDelayPolicy.lua" />
     </extraSourceFiles>
     <storeItems>
         <storeItem xmlFilename="vehicles/contractorSquareBaler.xml" />

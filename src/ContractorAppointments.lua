@@ -37,7 +37,7 @@ function root:showAppointmentDayStep()
     OptionDialog.show(function(index)
         if index==nil or index<1 or index>8 or self.contractorUiSelection==nil then self.contractorUiSelection=nil;return end
         if index==1 then self:showAppointmentTodayStep(start) else self:showAppointmentHourStep(start+(index-1)*DAY) end
-    end,'Choose today or up to 7 game days ahead, then select an arrival time. Fixed times need one game hour of notice. Today also offers Urgent and Priority.','Appointment day',labels)
+    end,'Choose today or up to 7 game days ahead, then select an arrival time. Attendance windows need one game hour of notice. Today also offers Urgent and Priority.','Appointment day',labels)
 end
 function root:showAppointmentTodayStep(day)
     local s=self.contractorUiSelection
@@ -49,7 +49,7 @@ function root:showAppointmentTodayStep(day)
         local option=self.START_OPTIONS[id]
         labels[#labels+1]=string.format('%s - about %.1f to %.1f game hours (+%d%%)',option.title,option.minHours*multiplier,option.maxHours*multiplier,math.floor((option.premiumMultiplier-1)*100+0.5))
     end
-    labels[3]='Choose a fixed arrival time (standard rate)'
+    labels[3]='Choose a two-hour attendance window (standard rate)'
     OptionDialog.show(function(index)
         if self.contractorUiSelection~=s then return end
         if index==1 or index==2 then
@@ -57,7 +57,7 @@ function root:showAppointmentTodayStep(day)
             self:showContractorUiWorkSpeedStep()
         elseif index==3 then self:showAppointmentHourStep(day)
         else self.contractorUiSelection=nil end
-    end,'Urgent and Priority include an attendance premium. Arrival depends on available workers and equipment; late bookings may arrive tomorrow. The quote shows the charge before payment.','Today - arrival options',labels)
+    end,'Urgent and Priority include a promised attendance window and an urgency premium. Contractor-controlled lateness refunds that premium; weather/access exceptions apply. The quote shows the window and charge before payment.','Today - arrival options',labels)
 end
 function root:showAppointmentHourStep(day)
     local now=self:getAppointmentClock()
@@ -74,7 +74,7 @@ function root:showAppointmentHourStep(day)
         self.contractorUiSelection.appointmentAt=at
         self.contractorUiSelection.startOptionId='standard'
         self:showContractorUiWorkSpeedStep()
-    end,'Choose the requested arrival hour. Hired support may be delivered up to one hour beforehand.','Appointment time',labels)
+    end,'Choose the beginning of a two-hour attendance window. Hired support may be delivered up to one hour beforehand.','Appointment time',labels)
 end
 local build=root.buildQuoteFromArgs
 function root:buildQuoteFromArgs(...)
@@ -171,7 +171,7 @@ if ContractorOfficeScreen~=nil then
         details(self)
         if self.kind=='bookings' and self.selectedRow~=nil and self.manager.persistenceRecoveryError==nil then
             local status=self.manager:getAppointmentStatus(self.selectedRow.record)
-            if status~=nil then self.detailText:setText('Appointment: '..status..'\n\n'..self.detailText.text) end
+            if status~=nil then self.detailText:setText('Appointment: '..status..'\n\n'..self.detailText:getText()) end
         end
     end
 end
