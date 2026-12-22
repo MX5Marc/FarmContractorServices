@@ -87,10 +87,10 @@ function ContractorHarvesting:savePersistenceToXML(xml, key)
     return result
 end
 
-local load = ContractorHarvesting.loadPersistenceFromXML
+local previousLoadPersistenceFromXML = ContractorHarvesting.loadPersistenceFromXML
 function ContractorHarvesting:loadPersistenceFromXML(xml, key)
     self:setUnloadAtPercent(65)
-    local result = load(self, xml, key)
+    local result = previousLoadPersistenceFromXML(self, xml, key)
     if xml ~= nil and key ~= nil and self.persistenceRecoveryError == nil then
         local percent = xml:getInt(key .. ".settings#unloadAtPercent", 65)
         self:setUnloadAtPercent(percent == 95 and 85 or percent)

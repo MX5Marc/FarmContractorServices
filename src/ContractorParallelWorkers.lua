@@ -49,7 +49,8 @@ end
 function root:isParallelFieldwork(record)
     local service=self:getOperationService(record)
     return record~=nil and record.fieldIdOrIndex~=nil and service~=nil
-        and (service.id=='HARVEST' or service.id=='CULTIVATION' or service.id=='PLOUGHING' or service.id=='SOWING' or service.id=='FERTILISING' or service.id=='LIMING' or service.id=='MOWING' or service.id=='WINDROWING' or service.id=='BALING')
+        and (service.id=='HARVEST' or service.id=='CULTIVATION' or service.id=='PLOUGHING' or service.id=='SOWING' or service.id=='FERTILISING'
+            or service.id=='LIMING' or service.id=='MOWING' or service.id=='WINDROWING' or service.id=='BALING')
 end
 
 function root:getWorkerForSubject(subject)
@@ -134,7 +135,8 @@ function root:updateActiveBooking(dt)
         or self.restoredActiveContractor ~= nil or self.restoredReturningEquipment ~= nil
         or #(self.deferredRecoveryOperations or {}) > 0 then
         if self == root then self._dispatchSecondaryGate = occupied(self.parallelWorker) and "SECONDARY_OCCUPIED"
-            or ((self.persistenceRecoveryError ~= nil or self.restoredActiveContractor ~= nil or self.restoredReturningEquipment ~= nil or #(self.deferredRecoveryOperations or {}) > 0) and "RECOVERY_PENDING"
+            or ((self.persistenceRecoveryError ~= nil or self.restoredActiveContractor ~= nil or self.restoredReturningEquipment ~= nil
+                or #(self.deferredRecoveryOperations or {}) > 0) and "RECOVERY_PENDING"
             or (self.activeJob == nil and "PRIMARY_NOT_WORKING" or "PRIMARY_SERVICE_NOT_PARALLEL")) end
         return
     end

@@ -209,13 +209,16 @@ function root:getQuoteDialogText(q)
     local package=self:getHarvesterPackage(q.harvesterPackageId)
     local now=self:getAppointmentClock()
     local arrival=q.appointmentAt~=nil and self:getAppointmentLabel(q.appointmentAt) or (now~=nil and self:getAppointmentLabel(now+(q.delayMs or 0)) or self:getEstimatedStartTimeText(q.delayMs))
-    return string.format('Sowing - %s / %.2f ha\n%s\nWork speed: 10 km/h\n\nAttendance: %s\nArrival: %s\nUp to two crews; arrival depends on worker availability.\n\nCallout %s + %s/ha\nAttendance premium: %s\nTOTAL: %s\nFuel / DEF charged after work.\n\nConfirm booking?',
-        tostring(q.fieldName),q.areaHa or 0,package.title,q.startOption.title,arrival,self:formatMoney(package.calloutFee),self:formatMoney(package.ratePerHa),self:formatMoney(q.startPremium or 0),self:formatMoney(q.price))
+    return string.format(('Sowing - %s / %.2f ha\n%s\nWork speed: 10 km/h\n\nAttendance: %s\nArrival: %s\nUp to two crews; arrival depends on worker '
+        .. 'availability.\n\nCallout %s + %s/ha\nAttendance premium: %s\nTOTAL: %s\nFuel / DEF charged after work.\n\nConfirm booking?'),
+        tostring(q.fieldName),q.areaHa or 0,package.title,q.startOption.title,arrival,self:formatMoney(package.calloutFee),self:formatMoney(package.ratePerHa),
+            self:formatMoney(q.startPremium or 0),self:formatMoney(q.price))
 end
 local info=root.getActiveContractDialogText
 function root:getActiveContractDialogText(job)
     if not self:isSowing(job) then return info(self,job) end
-    return string.format('Sowing - %s\nStatus: %s\n%s\nEquipment: %s\nService charge: %s\nSeeds charged as used; fertiliser not applied.\nFuel / DEF so far: %s\n%s',tostring(job.fieldName),tostring(job.state),
+    return string.format('Sowing - %s\nStatus: %s\n%s\nEquipment: %s\nService charge: %s\nSeeds charged as used; fertiliser not applied.\nFuel / DEF so far: %s\n%s',
+        tostring(job.fieldName),tostring(job.state),
         job.sowingCompletion~=nil and string.format('Sown: %.0f%%',job.sowingCompletion*100) or 'Coverage awaiting first reading',
         self:getHarvesterPackage(job.harvesterPackageId).title,self:formatMoney(job.price or 0),self:formatMoney(job.fuelCharge or 0),job.pausedReason or '')
 end
@@ -248,7 +251,8 @@ local pendingText=root.getPendingBookingDialogText
 function root:getPendingBookingDialogText(booking,includeCancellation)
     if not self:isSowing(booking) then return pendingText(self,booking,includeCancellation) end
     local status=self:getAppointmentStatus(booking) or ('Due in '..self:formatDuration(booking.remainingDelayMs or 0))
-    local text=string.format('Sowing - %s\n%s\n10 km/h; no support trailer required.\n\n%s\n\nService charge: %s\nSowing can share the two crew slots with harvesting, cultivation or ploughing.',tostring(booking.fieldName),self:getHarvesterPackage(booking.harvesterPackageId).title,status,self:formatMoney(booking.price or 0))
+    local text=string.format('Sowing - %s\n%s\n10 km/h; no support trailer required.\n\n%s\n\nService charge: %s\nSowing can share the two crew slots with harvesting, cultivation or ploughing.',
+        tostring(booking.fieldName),self:getHarvesterPackage(booking.harvesterPackageId).title,status,self:formatMoney(booking.price or 0))
     if includeCancellation then
         local q=self:getBookingCancellationQuote(booking)
         text=text..'\n\nCancellation charge: '..self:formatMoney(q.cancellationFee)..'\nRefund: '..self:formatMoney(q.refund)..'\n\nCancel this booking?'
@@ -260,7 +264,8 @@ function root:confirmEndActiveJobFromUi(id)
     if not self:isSowing(self.activeJob) then return confirmEnd(self,id) end
     local order=self:getWorkOrderForCommand(id)
     if order==nil or order.operations[1].record~=self.activeJob then return end
-    local text='End sowing on '..tostring(self.activeJob.fieldName)..'? The tractor and seed drill will be collected. The service charge remains due or paid; no cancellation or final fuel / DEF charge will be added.'
+    local text='End sowing on '..tostring(self.activeJob.fieldName)
+        ..'? The tractor and seed drill will be collected. The service charge remains due or paid; no cancellation or final fuel / DEF charge will be added.'
     if YesNoDialog~=nil and YesNoDialog.show~=nil then
         YesNoDialog.show(function(target,yes)target:onEndActiveJobDialogYesNo(yes,id)end,self,text,'End sowing')
     else self:showContractorUiMessage(self:consoleCommandEndWorkOrder(id)) end
@@ -366,7 +371,8 @@ function root:getQuoteDialogText(q)
     local multiplier=g_currentMission.missionInfo.helperBuySeeds and 1.5 or 1
     local estimate=rate~=nil and usage~=nil and self:formatMoney(rate*usage*10000*(q.areaHa or 0)*multiplier) or 'unavailable'
     return text:gsub('TOTAL:', 'SERVICE TOTAL:'):gsub('Confirm booking%?',
-        'Estimated seed cost: '..estimate..' (additional)\nSeeds billed as used at game prices; helper auto-buy surcharge applies when enabled.\nFertiliser: not applied / no charge.\nFuel / DEF also additional.\n\nConfirm booking?')
+        'Estimated seed cost: '..estimate..(' (additional)\nSeeds billed as used at game prices; helper auto-buy surcharge applies when enabled.\nFertiliser: not applied / '
+            .. 'no charge.\nFuel / DEF also additional.\n\nConfirm booking?'))
 end
 local pendingSowing=root.getPendingBookingDialogText
 function root:getPendingBookingDialogText(record,cancel)

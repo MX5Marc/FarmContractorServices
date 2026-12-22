@@ -164,7 +164,8 @@ function ContractorHarvesting.headlandUnloadDriveData(strategy, superFunc, dt, x
         local now = g_time or 0
         if now - (job.lastPipeCorridorLogAt or -5000) >= 5000 then
             job.lastPipeCorridorLogAt = now
-            Logging.info("[ContractorHarvesting] Pipe corridor scan: ready=%s cropSamples=%s turning=%s farmland=%s", tostring(pipeReady), tostring(cropSamples), tostring(isTurning), tostring(job.fieldIdOrIndex))
+            Logging.info("[ContractorHarvesting] Pipe corridor scan: ready=%s cropSamples=%s turning=%s farmland=%s", tostring(pipeReady),
+                tostring(cropSamples), tostring(isTurning), tostring(job.fieldIdOrIndex))
         end
         if pipeReady and cropSamples == 0 and not isTurning and not isCornerCut then
             job.unloadPositionAlreadySafe = true

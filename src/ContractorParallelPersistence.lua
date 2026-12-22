@@ -1,7 +1,7 @@
 -- Schema 5 includes an arriving worker or its independent support collection. Older
 -- builds reject it rather than silently discard the second active harvest.
 local root = ContractorHarvesting
-local save, load = root.savePersistenceToXML, root.loadPersistenceFromXML
+local save, previousLoadPersistenceFromXML = root.savePersistenceToXML, root.loadPersistenceFromXML
 local function hasRecord(worker)
     return worker ~= nil and (worker.activeJob ~= nil or worker.restoredActiveContractor ~= nil
         or worker.activeBooking ~= nil or worker.hiredSupportEquipment ~= nil or worker.restoredReturningEquipment ~= nil
@@ -59,10 +59,10 @@ function root:savePersistenceToXML(xml, key)
 end
 
 function root:loadPersistenceFromXML(xml, key)
-    if self ~= root or xml == nil or key == nil then return load(self, xml, key) end
+    if self ~= root or xml == nil or key == nil then return previousLoadPersistenceFromXML(self, xml, key) end
     self.parallelWorker = nil
     local schema = xml:getInt(key .. ".workOrders#schemaVersion")
-    if schema ~= 4 and schema ~= 5 then return load(self, xml, key) end
+    if schema ~= 4 and schema ~= 5 then return previousLoadPersistenceFromXML(self, xml, key) end
     local primarySchema = xml:getInt(key .. ".parallelWorker#primarySchema")
     local path = key .. ".parallelWorker.payload"
     local childSchema = xml:getInt(path .. ".workOrders#schemaVersion")
@@ -74,7 +74,7 @@ function root:loadPersistenceFromXML(xml, key)
         reject(self, "Invalid parallel contractor save envelope"); return
     end
     local worker = self:createParallelWorker()
-    load(worker, xml, path)
+    previousLoadPersistenceFromXML(worker, xml, path)
     if not validSecond(worker) then reject(self, "Invalid second contractor record"); return end
     local proxy = setmetatable({getInt=function(_, name, default)
         if name == key .. ".workOrders#schemaVersion" then return primarySchema end
@@ -83,7 +83,7 @@ function root:loadPersistenceFromXML(xml, key)
         if type(xml[name]) == "function" then return function(_, ...) return xml[name](xml, ...) end end
         return xml[name]
     end})
-    load(self, proxy, key)
+    previousLoadPersistenceFromXML(self, proxy, key)
     if self.persistenceRecoveryError ~= nil then return end
     local second = worker.restoredActiveContractor or worker.activeBooking
     local primary = self.restoredActiveContractor

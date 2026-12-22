@@ -71,7 +71,8 @@ local function emit(manager, entry, terminal)
     local changed = key ~= entry.loggedKey
     if terminal or entry.lastLog == nil or
         (changed and now-entry.lastLog >= 5000) or (not changed and entry.due and now-entry.lastLog >= 60000) then
-        Logging.info("[ContractorHarvesting][Dispatch] booking=%s order=%s field=%s farm=%s crew=%s service=%s phase=%s reason=%s scheduled=%s gameNow=%s overdueMs=%s primaryGate=%s secondaryGate=%s slots=%s/%s",
+        Logging.info(("[ContractorHarvesting][Dispatch] booking=%s order=%s field=%s farm=%s crew=%s service=%s phase=%s reason=%s scheduled=%s "
+            .. "gameNow=%s overdueMs=%s primaryGate=%s secondaryGate=%s slots=%s/%s"),
             tostring(entry.bookingId or "-"), tostring(entry.order or "-"), tostring(entry.field or "-"),
             tostring(entry.farm or "-"), tostring(entry.crew), entry.service, entry.phase, entry.code,
             tostring(entry.appointmentAt or "-"), tostring(entry.clock or "-"), tostring(entry.overdue or "-"),

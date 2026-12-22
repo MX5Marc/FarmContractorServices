@@ -47,7 +47,8 @@ function root:showAppointmentTodayStep(day)
     local labels={}
     for _,id in ipairs({'emergency','priority'}) do
         local option=self.START_OPTIONS[id]
-        labels[#labels+1]=string.format('%s - about %.1f to %.1f game hours (+%d%%)',option.title,option.minHours*multiplier,option.maxHours*multiplier,math.floor((option.premiumMultiplier-1)*100+0.5))
+        labels[#labels+1]=string.format('%s - about %.1f to %.1f game hours (+%d%%)',option.title,option.minHours*multiplier,option.maxHours*multiplier,
+            math.floor((option.premiumMultiplier-1)*100+0.5))
     end
     labels[3]='Choose a two-hour attendance window (standard rate)'
     OptionDialog.show(function(index)
@@ -57,7 +58,8 @@ function root:showAppointmentTodayStep(day)
             self:showContractorUiWorkSpeedStep()
         elseif index==3 then self:showAppointmentHourStep(day)
         else self.contractorUiSelection=nil end
-    end,'Urgent and Priority include a promised attendance window and an urgency premium. Contractor-controlled lateness refunds that premium; weather/access exceptions apply. The quote shows the window and charge before payment.','Today - arrival options',labels)
+    end,('Urgent and Priority include a promised attendance window and an urgency premium. Contractor-controlled lateness refunds that '
+        .. 'premium; weather/access exceptions apply. The quote shows the window and charge before payment.'),'Today - arrival options',labels)
 end
 function root:showAppointmentHourStep(day)
     local now=self:getAppointmentClock()
@@ -91,7 +93,8 @@ end
 local quoteText=root.getQuoteDialogText
 function root:getQuoteDialogText(quote)
     local text=quoteText(self,quote)
-    if quote.appointmentAt~=nil then text='Requested appointment: '..self:getAppointmentLabel(quote.appointmentAt)..'\nStandard rate. Start may be delayed by worker or equipment availability.\n\n'..text end
+    if quote.appointmentAt~=nil then text='Requested appointment: '..self:getAppointmentLabel(quote.appointmentAt)
+        ..'\nStandard rate. Start may be delayed by worker or equipment availability.\n\n'..text end
     return text
 end
 local book=root.createBookingFromQuote
@@ -122,9 +125,9 @@ function root:saveBookingToXML(xml,key,booking,...)
     save(self,xml,key,booking,...)
     if booking~=nil and booking.appointmentAt~=nil then xml:setString(key..'#appointmentAt',string.format('%.0f',booking.appointmentAt)) end
 end
-local load=root.loadBookingFromXML
+local previousLoadBookingFromXML=root.loadBookingFromXML
 function root:loadBookingFromXML(xml,key)
-    local booking=load(self,xml,key)
+    local booking=previousLoadBookingFromXML(self,xml,key)
     if booking~=nil then
         local at=tonumber(xml:getString(key..'#appointmentAt',''))
         if at~=nil and at==at and at>0 and at<math.huge then booking.appointmentAt=at;self:refreshBookingRemainingTime(booking) end

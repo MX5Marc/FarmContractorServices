@@ -90,10 +90,10 @@ function ContractorHarvesting:refreshWorkOrders()
     end
 end
 
-local load = ContractorHarvesting.loadPersistenceFromXML
+local previousLoadPersistenceFromXML = ContractorHarvesting.loadPersistenceFromXML
 function ContractorHarvesting:loadPersistenceFromXML(xml, key)
     self.supportHireRecords = {}
-    return load(self, xml, key)
+    return previousLoadPersistenceFromXML(self, xml, key)
 end
 
 local deleteMap = ContractorHarvesting.deleteMap

@@ -159,7 +159,7 @@ function root:savePersistenceToXML(xml,key)
     end
     return result
 end
-local load=root.loadPersistenceFromXML
+local previousLoadPersistenceFromXML=root.loadPersistenceFromXML
 function root:loadPersistenceFromXML(xml,key)
     if xml~=nil and xml:getInt(key..'.workOrders#schemaVersion')==8 then
         local base=xml:getInt(key..'.waypointRoutes#baseSchema')
@@ -173,7 +173,7 @@ function root:loadPersistenceFromXML(xml,key)
             return actual[name]
         end})
     end
-    local result=load(self,xml,key)
+    local result=previousLoadPersistenceFromXML(self,xml,key)
     if self.workerOwner~=nil or self.persistenceRecoveryError~=nil or xml==nil then return result end
     self.waypointRoutes={}
     local function reject() self.persistenceRecoveryError='Invalid recorded waypoint route; contractor save protected' end
@@ -317,7 +317,8 @@ if AIDriveStrategyFieldCourse~=nil and AIDriveStrategy~=nil then
             if i>self.route.pointIndex then self.route.pointIndex=i;self.route.fraction=t
             elseif i==self.route.pointIndex then self.route.fraction=math.max(self.route.fraction or 0,t) end
         end
-        if self.stallMs>60000 then self.job.waypointError='Waypoint driver could not advance for one minute. Equipment retained; check the next turn or obstruction, then Retry.';return x,z,true,0,0 end
+        if self.stallMs>60000 then self.job.waypointError='Waypoint driver could not advance for one minute. Equipment retained; check the next turn or obstruction, then Retry.';
+            return x,z,true,0,0 end
         local endDistance=P.distance({x=x,z=z},self.path[#self.path])
         if i==#self.path-1 and t>0.95 and endDistance<1.5 then
             if self.mode=='CONNECT' then

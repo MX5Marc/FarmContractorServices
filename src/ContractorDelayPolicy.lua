@@ -23,7 +23,8 @@ local function records(self)
   for _,b in ipairs(owner.queuedBookings or {}) do if b.workOrderId then result[b.workOrderId]={record=b,owner=owner,pending=true} end end
   if owner.activeBooking and owner.activeBooking.workOrderId then result[owner.activeBooking.workOrderId]={record=owner.activeBooking,owner=owner,pending=true} end
   for _,b in ipairs(owner.deferredRecoveryOperations or {}) do if b.workOrderId then result[b.workOrderId]={record=b,owner=owner,recovery=true} end end
-  if owner.restoredActiveContractor and owner.restoredActiveContractor.workOrderId then result[owner.restoredActiveContractor.workOrderId]={record=owner.restoredActiveContractor,owner=owner,recovery=true} end
+  if owner.restoredActiveContractor and owner.restoredActiveContractor.workOrderId then result[owner.restoredActiveContractor.workOrderId]={record=owner.restoredActiveContractor,
+      owner=owner,recovery=true} end
   if owner.activeJob and owner.activeJob.workOrderId then result[owner.activeJob.workOrderId]={record=owner.activeJob,owner=owner,job=true} end
  end
  return result
@@ -208,7 +209,8 @@ function root:getQuoteDialogText(q)
  return text..'\n\nAttendance window: '..self:getAppointmentLabel(p.startAt)..' to '..self:getAppointmentLabel(p.deadline)..
   '\nOriginal window retained if ETA changes. Contractor-controlled lateness refunds the urgency premium. '..
   (p.goodwill and 'Goodwill: 5% after 2 eligible late hours; 10% after 4 (base service only).' or 'Optional goodwill discounts: off.')..
-  '\nGreater credit only; no stacking. Weather, access, obstruction, recovery and unknown delays excluded. Cancel unstarted service without normal penalty after 4 eligible late hours; delivered support remains chargeable.'
+  ('\nGreater credit only; no stacking. Weather, access, obstruction, recovery and unknown delays excluded. Cancel unstarted service '
+      .. 'without normal penalty after 4 eligible late hours; delivered support remains chargeable.')
 end
 local book=root.createBookingFromQuote
 function root:createBookingFromQuote(q)
@@ -282,9 +284,9 @@ function root:savePersistenceToXML(xml,key)
  end
  return result
 end
-local load=root.loadPersistenceFromXML
+local previousLoadPersistenceFromXML=root.loadPersistenceFromXML
 function root:loadPersistenceFromXML(xml,key)
- local result=load(self,xml,key);if self~=root or not xml or not key then return result end
+ local result=previousLoadPersistenceFromXML(self,xml,key);if self~=root or not xml or not key then return result end
  self.delayPolicies={};self.delayGoodwill=xml:getBool(key..'.delayPolicy#goodwill',false);self._delayClockReady=false
  local count=xml:getInt(key..'.delayPolicy#count',0)
  if count<0 or count>10000 or (count>0 and xml:getInt(key..'.delayPolicy#version')~=1) then self.persistenceRecoveryError='Invalid delay policy save';return result end

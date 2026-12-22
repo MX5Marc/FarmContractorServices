@@ -84,14 +84,14 @@ function ContractorHarvesting:savePersistenceToXML(xml, key)
     return true
 end
 
-local load = ContractorHarvesting.loadPersistenceFromXML
+local previousLoadPersistenceFromXML = ContractorHarvesting.loadPersistenceFromXML
 function ContractorHarvesting:loadPersistenceFromXML(xml,key)
     if xml==nil or key==nil then return end
     local schema=xml:getInt(key .. ".workOrders#schemaVersion")
     local fleetSchema=xml:getInt(key .. ".supportHires#schemaVersion")
     if fleetSchema==nil and schema~=3 then
         self.pendingSupportHires={}
-        return load(self,xml,key)
+        return previousLoadPersistenceFromXML(self,xml,key)
     end
     local count=xml:getInt(key .. ".supportHires#count",-1)
     if fleetSchema~=1 or (schema~=2 and schema~=3) or count<0 or count>1000 or count~=math.floor(count) then
@@ -128,7 +128,7 @@ function ContractorHarvesting:loadPersistenceFromXML(xml,key)
         if type(xml[name])=="function" then return function(_,...) return xml[name](xml,...) end end
         return xml[name]
     end})
-    load(self,proxy,key)
+    previousLoadPersistenceFromXML(self,proxy,key)
     if self.persistenceRecoveryError~=nil then return end
     self.pendingSupportHires=pending
     self.restoredReturningEquipment=primary~=nil and primary.saved or nil

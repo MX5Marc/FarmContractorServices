@@ -1,45 +1,35 @@
-<?xml version='1.0' encoding='utf-8'?>
-<modDesc descVersion="110">
+<?xml version="1.0" encoding="utf-8"?>
+<modDesc descVersion="116">
     <author>Derwen Modding</author>
-    <version>3.0.2.0</version>
+    <version>3.0.2.1</version>
     <title>
         <en>Farm Contractor Services</en>
-        <de>Farm Contractor Services</de>
     </title>
     <description>
-        <en>
-3.0.2.0 - RFF INVOICE INTEGRATION
+        <en><![CDATA[Book contractors to work your fields in single-player. Select a field on the map and choose Hire contractor. In the Contractor Office, book a crew for today or up to seven days ahead. Two crews can work at once.
 
-With RFF 1.12.1.0, contractor service charges are payable through Farm Business > Invoices rather than upfront. Fuel/DEF and waiting surcharges are billed separately; repeated surcharges combine within the same game month. Standalone cash billing remains available. Native seed, fertiliser and lime purchases remain immediate.
+Choose equipment for cultivation, ploughing, sowing, spreading, harvesting or grass work. Link mowing, windrowing and square baling in one order. Baling is experimental. Leave turning space and collect the bales yourself.
 
-Farm Contractor Services - Community Release
-Formerly Contractor Harvesting. By Derwen Modding.
+Pay directly or use Realistic Farm Administration for service invoices. Seed, fertiliser and lime purchases are charged immediately.
 
-Book agricultural contractors through the Contractor Office, with field-map selection, advance bookings from today up to seven days ahead, and up to two crews working simultaneously.
+Changelog 3.0.2.1
+- Updated the mod icon and clarified contractor bookings, billing and baling limits.]]></en>
+        <de><![CDATA[Buche im Einzelspielermodus Lohnunternehmen für deine Felder. Wähle ein Feld auf der Karte und klicke auf „Hire contractor“. Im Büro kannst du den Einsatz für heute oder bis zu sieben Tage im Voraus planen. Zwei Teams können gleichzeitig arbeiten.
 
-Services include combine and maize forage harvesting, cultivation, ploughing, sowing, fertiliser and lime spreading, mowing, windrowing and experimental square baling. Book mowing &gt; windrowing &gt; baling as one linked order, or book services separately.
+Wähle Geräte zum Grubbern, Pflügen, Säen, Streuen, Ernten oder für die Grünlandarbeit. Mähen, Schwaden und Quaderballenpressen lassen sich verbinden. Das Pressen ist experimentell. Plane Platz zum Wenden ein und sammle die Ballen selbst ein.
 
-Choose equipment to suit the field, including compact front-mounted mowing or the 9.95 m Krone BiG M 450 with broad spreading. Harvesting offers equipment sizes, straw options, work speeds and optional support equipment. Set the harvester unloading threshold to 65%, 75% or 85% in game settings.
+Bezahle direkt oder nutze Realistic Farm Administration für Rechnungen. Saatgut, Dünger und Kalk werden sofort bezahlt.
 
-Manage active jobs, queued bookings and hired equipment in the redesigned Office. Pause/retry controls, saved-job recovery and a ground-material preview help manage fieldwork. Optional Realistic Farm Finance tenancy access and Derwen Mobile Phone notifications are supported.
+Changelog 3.0.2.1
+- Mod-Symbol aktualisiert und Buchungen, Abrechnung und Grenzen beim Ballenpressen erläutert.]]></de>
+        <fr><![CDATA[En solo, engagez une entreprise pour vos travaux agricoles. Sélectionnez un champ sur la carte et choisissez « Hire contractor ». Au bureau, réservez une équipe pour aujourd’hui ou jusqu’à sept jours à l’avance. Deux équipes peuvent travailler en même temps.
 
-Single-player only. Baling is experimental: field shape, trees and AI turning space affect results, and manual cleanup may be needed. The swath preview displays ground material; it does not itself steer the baler. Bales remain on the field; wrapping and bale collection are not included.
+Choisissez le matériel de travail du sol, labour, semis, épandage, récolte ou fenaison. Regroupez la fauche, l’andainage et le pressage de balles carrées en une commande. Le pressage est expérimental. Prévoyez de la place pour les demi-tours et ramassez les balles vous-même.
 
-Default arrival-point shortcut: Right Shift + Right Ctrl + H.</en>
-        <de>Farm Contractor Services - Community-Version
-Ehemals Contractor Harvesting. Von Derwen Modding.
+Payez directement ou utilisez la facturation de Realistic Farm Administration. Les semences, l’engrais et la chaux sont payés immédiatement.
 
-Buche landwirtschaftliche Lohnarbeiten im Contractor Office. Wähle Felder auf der Karte, plane Einsätze für heute oder bis zu sieben Tage im Voraus und lasse bis zu zwei Teams gleichzeitig arbeiten.
-
-Leistungen: Getreideernte, Maishäckseln, Grubbern, Pflügen, Säen, Düngen, Kalken, Mähen, Schwaden und experimentelles Pressen von Quaderballen. Mähen &gt; Schwaden &gt; Ballenpressen kann als zusammenhängender Auftrag gebucht werden.
-
-Wähle passende Maschinen, darunter einen kompakten Frontmäher oder den Krone BiG M 450 mit 9,95 m Arbeitsbreite und Breitablage. Für die Ernte stehen verschiedene Maschinengrößen, Strohoptionen, Arbeitsgeschwindigkeiten und optionale Begleitfahrzeuge bereit. Der Entladestopp lässt sich in den Spieleinstellungen auf 65%, 75% oder 85% setzen.
-
-Verwalte laufende Aufträge, Buchungen und Mietgeräte. Pausieren, erneutes Starten, Wiederaufnahme gespeicherter Aufträge und eine Vorschau des Bodenmaterials unterstützen die Arbeit. Optionale Integration mit Realistic Farm Finance für Pachtflächen und Derwen Mobile Phone für Benachrichtigungen.
-
-Nur Einzelspieler. Ballenpressen ist experimentell: Feldform, Bäume und Platz zum Wenden beeinflussen das Ergebnis; manuelle Nacharbeit kann nötig sein. Die Schwadvorschau zeigt Bodenmaterial, steuert den Ballenpresser aber nicht selbst. Ballen bleiben auf dem Feld; Wickeln und Ballensammeln sind nicht enthalten.
-
-Standard-Tastenkombination für den Ankunftspunkt: Rechte Umschalttaste + Rechte Strg-Taste + H.</de>
+Changelog 3.0.2.1
+- Icône mise à jour et précisions sur les réservations, les factures et le pressage.]]></fr>
     </description>
     <multiplayer supported="false" />
     <iconFilename>icon_ContractorHarvesting.dds</iconFilename>

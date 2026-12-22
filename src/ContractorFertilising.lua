@@ -189,13 +189,16 @@ function root:getQuoteDialogText(q)
     local package=self:getHarvesterPackage(q.harvesterPackageId)
     local now=self:getAppointmentClock()
     local arrival=q.appointmentAt~=nil and self:getAppointmentLabel(q.appointmentAt) or (now~=nil and self:getAppointmentLabel(now+(q.delayMs or 0)) or self:getEstimatedStartTimeText(q.delayMs))
-    return string.format('Fertilising - %s / %.2f ha\n%s\nWork speed: 10 km/h\n\nAttendance: %s\nArrival: %s\nUp to two crews; arrival depends on worker availability.\n\nCallout %s + %s/ha\nAttendance premium: %s\nTOTAL: %s\nFuel / DEF charged after work.\n\nConfirm booking?',
-        tostring(q.fieldName),q.areaHa or 0,package.title,q.startOption.title,arrival,self:formatMoney(package.calloutFee),self:formatMoney(package.ratePerHa),self:formatMoney(q.startPremium or 0),self:formatMoney(q.price))
+    return string.format(('Fertilising - %s / %.2f ha\n%s\nWork speed: 10 km/h\n\nAttendance: %s\nArrival: %s\nUp to two crews; arrival depends on worker '
+        .. 'availability.\n\nCallout %s + %s/ha\nAttendance premium: %s\nTOTAL: %s\nFuel / DEF charged after work.\n\nConfirm booking?'),
+        tostring(q.fieldName),q.areaHa or 0,package.title,q.startOption.title,arrival,self:formatMoney(package.calloutFee),self:formatMoney(package.ratePerHa),
+            self:formatMoney(q.startPremium or 0),self:formatMoney(q.price))
 end
 local info=root.getActiveContractDialogText
 function root:getActiveContractDialogText(job)
     if not self:isFertilising(job) then return info(self,job) end
-    return string.format('Fertilising - %s\nStatus: %s\n%s\nEquipment: %s\nService charge: %s\nSolid fertiliser charged as used; one application per booking.\nFuel / DEF so far: %s\n%s',tostring(job.fieldName),tostring(job.state),
+    return string.format('Fertilising - %s\nStatus: %s\n%s\nEquipment: %s\nService charge: %s\nSolid fertiliser charged as used; one application per booking.\nFuel / DEF so far: %s\n%s',
+        tostring(job.fieldName),tostring(job.state),
         job.fertilisingCompletion~=nil and string.format('Fertilised: %.0f%%',job.fertilisingCompletion*100) or 'Coverage awaiting first reading',
         self:getHarvesterPackage(job.harvesterPackageId).title,self:formatMoney(job.price or 0),self:formatMoney(job.fuelCharge or 0),job.pausedReason or '')
 end
@@ -228,7 +231,8 @@ local pendingText=root.getPendingBookingDialogText
 function root:getPendingBookingDialogText(booking,includeCancellation)
     if not self:isFertilising(booking) then return pendingText(self,booking,includeCancellation) end
     local status=self:getAppointmentStatus(booking) or ('Due in '..self:formatDuration(booking.remainingDelayMs or 0))
-    local text=string.format('Fertilising - %s\n%s\n10 km/h; no support trailer required.\n\n%s\n\nService charge: %s\nFertilising shares the two crew slots with the other fieldwork services.',tostring(booking.fieldName),self:getHarvesterPackage(booking.harvesterPackageId).title,status,self:formatMoney(booking.price or 0))
+    local text=string.format('Fertilising - %s\n%s\n10 km/h; no support trailer required.\n\n%s\n\nService charge: %s\nFertilising shares the two crew slots with the other fieldwork services.',
+        tostring(booking.fieldName),self:getHarvesterPackage(booking.harvesterPackageId).title,status,self:formatMoney(booking.price or 0))
     if includeCancellation then
         local q=self:getBookingCancellationQuote(booking)
         text=text..'\n\nCancellation charge: '..self:formatMoney(q.cancellationFee)..'\nRefund: '..self:formatMoney(q.refund)..'\n\nCancel this booking?'
@@ -240,7 +244,8 @@ function root:confirmEndActiveJobFromUi(id)
     if not self:isFertilising(self.activeJob) then return confirmEnd(self,id) end
     local order=self:getWorkOrderForCommand(id)
     if order==nil or order.operations[1].record~=self.activeJob then return end
-    local text='End fertilising on '..tostring(self.activeJob.fieldName)..'? The tractor and fertiliser spreader will be collected. The service charge remains due or paid; no cancellation or final fuel / DEF charge will be added.'
+    local text='End fertilising on '..tostring(self.activeJob.fieldName)
+        ..'? The tractor and fertiliser spreader will be collected. The service charge remains due or paid; no cancellation or final fuel / DEF charge will be added.'
     if YesNoDialog~=nil and YesNoDialog.show~=nil then
         YesNoDialog.show(function(target,yes)target:onEndActiveJobDialogYesNo(yes,id)end,self,text,'End fertilising')
     else self:showContractorUiMessage(self:consoleCommandEndWorkOrder(id)) end
@@ -250,7 +255,8 @@ for _,method in ipairs({'consoleCommandEndContractor','consoleCommandCancelContr
     root[method]=function(self,...)
         local fertilising=self:isFertilising(self.activeJob)
         local text=original(self,...)
-        if fertilising and type(text)=='string' then text=text:gsub('contractor harvesting equipment','tractor and fertiliser spreader'):gsub('contractor harvester','tractor and fertiliser spreader') end
+        if fertilising and type(text)=='string' then text=text:gsub('contractor harvesting equipment','tractor and fertiliser spreader'):gsub('contractor harvester',
+            'tractor and fertiliser spreader') end
         return text
     end
 end
@@ -342,7 +348,8 @@ function root:getQuoteDialogText(q)
     -- speed and width at working speed; overlap/turns can increase actual use.
     local estimate=rate~=nil and spray~=nil and self:formatMoney(rate*spray.litersPerSecond*36000*(q.areaHa or 0)*multiplier) or 'unavailable'
     return text:gsub('TOTAL:', 'SERVICE TOTAL:'):gsub('Confirm booking%?',function()
-        return 'Estimated fertiliser cost: '..estimate..' (additional)\nSolid fertiliser charged as used at game prices. Helper auto-buy includes the game surcharge when enabled. Actual use varies with overlap and turns.\nOne application; fuel / DEF also additional.\n\nConfirm booking?'
+        return 'Estimated fertiliser cost: '..estimate..(' (additional)\nSolid fertiliser charged as used at game prices. Helper auto-buy includes the game surcharge when enabled. Actual '
+            .. 'use varies with overlap and turns.\nOne application; fuel / DEF also additional.\n\nConfirm booking?')
     end)
 end
 local pendingFertilising=root.getPendingBookingDialogText

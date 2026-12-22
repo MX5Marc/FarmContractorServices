@@ -33,7 +33,8 @@ function ContractorHarvesting:logContractorDriveState(job, now)
         local px, _, pz = getWorldTranslation(vehicle.rootNode)
         x, z = tostring(px), tostring(pz)
     end
-    Logging.info("[ContractorHarvesting][DriveDiag] order=%s state=%s pos=%s,%s actualKmh=%s aiActive=%s nativeRunning=%s workerActive=%s blocked=%s valid=%s maxSpeed=%s target=%s,%s forward=%s motor=%s headerOn=%s combineOn=%s pipe=%s/%s hold=%s manoeuvre=%s fruit=%s",
+    Logging.info(("[ContractorHarvesting][DriveDiag] order=%s state=%s pos=%s,%s actualKmh=%s aiActive=%s nativeRunning=%s workerActive=%s blocked=%s "
+        .. "valid=%s maxSpeed=%s target=%s,%s forward=%s motor=%s headerOn=%s combineOn=%s pipe=%s/%s hold=%s manoeuvre=%s fruit=%s"),
         tostring(job.operationId), tostring(job.state), x, z,
         tostring(type(vehicle.lastSpeedReal)=="number" and vehicle.lastSpeedReal*3600 or nil),
         read(vehicle,"getIsAIActive"), tostring(job.currentAIJob ~= nil and job.currentAIJob.isRunning),
@@ -45,7 +46,8 @@ function ContractorHarvesting:logContractorDriveState(job, now)
         local sample = strategy.chDriveObservation or {}
         local values = sample.values or {}
         local kind = strategy.combines ~= nil and "combine" or (strategy.fieldCourseSettings ~= nil and "fieldCourse" or "other")
-        Logging.info("[ContractorHarvesting][DriveDiag] strategy=%d kind=%s sampleAgeMs=%s target=%s,%s forward=%s speed=%s distance=%s detecting=%s hasCourse=%s savedCourse=%s blocked=%s staticCollision=%s collisionDistance=%s canContinue=%s fieldNotOwned=%s",
+        Logging.info(("[ContractorHarvesting][DriveDiag] strategy=%d kind=%s sampleAgeMs=%s target=%s,%s forward=%s speed=%s distance=%s detecting=%s "
+            .. "hasCourse=%s savedCourse=%s blocked=%s staticCollision=%s collisionDistance=%s canContinue=%s fieldNotOwned=%s"),
             index, kind, tostring(sample.at ~= nil and now-sample.at or nil), tostring(values[1]), tostring(values[2]),
             tostring(values[3]), tostring(values[4]), tostring(values[5]), tostring(strategy.fieldDetectionInProgress),
             tostring(strategy.aiFieldCourse ~= nil), tostring(strategy.reconstructionData ~= nil and strategy.reconstructionData.aiFieldCourseReconstructionData ~= nil),

@@ -59,7 +59,8 @@ function ContractorHarvesting:logContractorDriveState(job, now)
             for name,value in pairs(AIFieldCourseState or {}) do
                 if type(value)=="number" and value==course.state then label=name;break end
             end
-            Logging.info("[ContractorHarvesting][CourseDiag] phase=%s initIndex=%s initFrames=%s headlandIndex=%s segments=%s queued=%s entry=%s entryResult=%s turnState=%s start=%s,%s heading=%s callbackPending=%s",
+            Logging.info(("[ContractorHarvesting][CourseDiag] phase=%s initIndex=%s initFrames=%s headlandIndex=%s segments=%s queued=%s entry=%s "
+                .. "entryResult=%s turnState=%s start=%s,%s heading=%s callbackPending=%s"),
                 label,tostring(course.segmentInitializeIndex),tostring(course.segmentInitializeFrames),tostring(course.headlandTailAvoidanceIndex),
                 tostring(course.fieldCourse ~= nil and course.fieldCourse.segments ~= nil and #course.fieldCourse.segments or nil),
                 tostring(course.segmentQueue ~= nil and #course.segmentQueue or nil),tostring(course.initialSegment ~= nil),

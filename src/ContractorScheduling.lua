@@ -91,7 +91,8 @@ function ContractorHarvesting:requestPreventiveUnload(job)
     local now = g_time or 0
     if now - (job.lastTankDiagnosticAt or -5000) >= 5000 then
         job.lastTankDiagnosticAt = now
-        Logging.info("[ContractorHarvesting] Tank monitor: fillUnit=%s ratio=%.1f%% state=%s farmland=%s", tostring(self:getCombineCropFillUnitIndex(job.combine)), ratio*100, tostring(job.state), tostring(job.fieldIdOrIndex))
+        Logging.info("[ContractorHarvesting] Tank monitor: fillUnit=%s ratio=%.1f%% state=%s farmland=%s", tostring(self:getCombineCropFillUnitIndex(job.combine)),
+            ratio*100, tostring(job.state), tostring(job.fieldIdOrIndex))
     end
     if ratio >= (self.PREVENTIVE_UNLOAD_FILL_RATIO or 0.65) then
         job.unloadAtHeadlandRequested = true
@@ -215,12 +216,14 @@ function ContractorHarvesting:planUnloadReposition(job)
                 local travelDistance=math.sqrt(lateral*lateral+forward*forward)
                 score=score+idealError*4+travelDistance*0.5
                 if pipeCrop == 0 and (best == nil or score < best.score) then
-                    best={x=cx,z=cz,score=score,pipeCrop=pipeCrop,lateral=lateral,forward=forward,widths=math.abs(lateral)/workWidth,lengths=math.abs(forward)/vehicleLength,side=lateral >= 0 and 1 or -1}
+                    best={x=cx,z=cz,score=score,pipeCrop=pipeCrop,lateral=lateral,forward=forward,widths=math.abs(lateral)/workWidth,
+                        lengths=math.abs(forward)/vehicleLength,side=lateral >= 0 and 1 or -1}
                 end
             end
         end
     end
-    Logging.info("[ContractorHarvesting][UnloadTrace] grid scanned=%d validLaneChange=%d cropFree=%d lateralRange=%.1fm forwardRange=%.1f/%.1fm",scanned,valid,clear,6*lateralSpacing,-12*forwardSpacing,4*forwardSpacing)
+    Logging.info("[ContractorHarvesting][UnloadTrace] grid scanned=%d validLaneChange=%d cropFree=%d lateralRange=%.1fm forwardRange=%.1f/%.1fm",
+        scanned,valid,clear,6*lateralSpacing,-12*forwardSpacing,4*forwardSpacing)
     if best == nil or best.score >= 100000 or best.pipeCrop ~= 0 then
         Logging.warning("[ContractorHarvesting] No crop-free pipe corridor found in %d-cell harvested-ground grid",scanned)
         return false
@@ -269,8 +272,11 @@ function ContractorHarvesting:planUnloadReposition(job)
     job.unloadManeuver.parkX,job.unloadManeuver.parkZ=waypoints[#waypoints].x,waypoints[#waypoints].z
     job.unloadManeuver.originalForwardX,job.unloadManeuver.originalForwardZ=fx,fz
     job.unloadManeuver.originalRightX,job.unloadManeuver.originalRightZ=rx,rz
-    Logging.info("[ContractorHarvesting] Reverse S-course unload target: right=%.2f widths (%.1fm) behind=%.2f lengths (%.1fm) combineLength=%.1fm outletOffset=%.1f/%.1fm pipeCropSamples=%d score=%.1f farmland=%s", best.widths,best.lateral,best.lengths,-best.forward,vehicleLength,pipeLateral,pipeForward,best.pipeCrop,best.score,tostring(job.fieldIdOrIndex))
-    Logging.info("[ContractorHarvesting][UnloadTrace] S-course origin=(%.1f,%.1f) park=(%.1f,%.1f) radius=%.1fm angle=%.1fdeg straight=%.1fm arcBack=%.1fm waypoints=%d",ox,oz,job.unloadManeuver.parkX,job.unloadManeuver.parkZ,turnRadius,math.deg(turnAngle),straightBack,arcBack,#waypoints)
+    Logging.info(("[ContractorHarvesting] Reverse S-course unload target: right=%.2f widths (%.1fm) behind=%.2f lengths (%.1fm) combineLength=%.1fm "
+        .. "outletOffset=%.1f/%.1fm pipeCropSamples=%d score=%.1f farmland=%s"), best.widths,best.lateral,best.lengths,-best.forward,vehicleLength,
+        pipeLateral,pipeForward,best.pipeCrop,best.score,tostring(job.fieldIdOrIndex))
+    Logging.info("[ContractorHarvesting][UnloadTrace] S-course origin=(%.1f,%.1f) park=(%.1f,%.1f) radius=%.1fm angle=%.1fdeg straight=%.1fm arcBack=%.1fm waypoints=%d",
+        ox,oz,job.unloadManeuver.parkX,job.unloadManeuver.parkZ,turnRadius,math.deg(turnAngle),straightBack,arcBack,#waypoints)
     return true
 end
 
@@ -302,7 +308,11 @@ function ContractorHarvesting:logUnloadManeuverDiagnostic(job, x, z, tx, tz, for
     end
     local actualSpeed = type(vehicle.lastSpeedReal)=="number" and vehicle.lastSpeedReal*3600 or -1
     local turning = vehicle.getAIFieldWorkerIsTurning ~= nil and vehicle:getAIFieldWorkerIsTurning() or false
-    Logging.info("[ContractorHarvesting][UnloadTrace] phase=%s elapsed=%.1fs pos=(%.1f,%.1f) heading=%.1f target=(%.1f,%.1f) bearing=%.1f error=%.1f distance=%.1f forwards=%s cmd=%.1fkm/h actual=%.1fkm/h pipe=(%s,%s) pipeState=%s crop=%s farmland=%s/%s turning=%s", tostring(move.phase),(now-(move.startedAt or now))/1000,x,z,heading,tx,tz,bearing,headingError,distance,tostring(forwards),commandSpeed,actualSpeed,pipeX ~= nil and string.format("%.1f",pipeX) or "nil",pipeZ ~= nil and string.format("%.1f",pipeZ) or "nil",tostring(pipeState),tostring(self:getCurrentPipeCropSamples(job)),tostring(combineFarmland),tostring(pipeFarmland),tostring(turning))
+    Logging.info(("[ContractorHarvesting][UnloadTrace] phase=%s elapsed=%.1fs pos=(%.1f,%.1f) heading=%.1f target=(%.1f,%.1f) bearing=%.1f error=%.1f "
+        .. "distance=%.1f forwards=%s cmd=%.1fkm/h actual=%.1fkm/h pipe=(%s,%s) pipeState=%s crop=%s farmland=%s/%s turning=%s"), tostring(move.phase),
+        (now-(move.startedAt or now))/1000,x,z,heading,tx,tz,bearing,headingError,distance,tostring(forwards),commandSpeed,actualSpeed,
+        pipeX ~= nil and string.format("%.1f",pipeX) or "nil",pipeZ ~= nil and string.format("%.1f",pipeZ) or "nil",tostring(pipeState),
+        tostring(self:getCurrentPipeCropSamples(job)),tostring(combineFarmland),tostring(pipeFarmland),tostring(turning))
 end
 
 function ContractorHarvesting:startUnloadReposition(job)

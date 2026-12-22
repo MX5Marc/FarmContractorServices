@@ -73,7 +73,12 @@ function root:getQuoteDialogText(q)
     if self:getGrassChainStage(q)==nil then return quote(self,q) end
     local now=self:getAppointmentClock()
     local arrival=q.appointmentAt~=nil and self:getAppointmentLabel(q.appointmentAt) or (now~=nil and self:getAppointmentLabel(now+(q.delayMs or 0)) or self:getEstimatedStartTimeText(q.delayMs))
-    return string.format('Grass baling - %s / %.2f ha\n%s\nMowing > Windrowing > Square baling\n\nFirst arrival: %s\nAttendance: %s\nAll three stages: %s\nAttendance premium: %s\nTOTAL PAID NOW: %s\n\nEquipment changes automatically after each successful stage. One crew slot is used throughout. Fuel / DEF is charged after each stage.\nUnstarted later stages are refunded if you end early.\n\nBaling follows recorded windrow waypoints, with progress saved between sessions. At the end choose Manual cleanup or Finish and unload. Bales stay on the field; no wrapping, collection or tedding.\n\nConfirm booking?',tostring(q.fieldName),q.areaHa or 0,self:getHarvesterPackage(q.harvesterPackageId).title,arrival,q.startOption.title,self:formatMoney(q.baseHarvesting),self:formatMoney(q.startPremium),self:formatMoney(q.price))
+    return string.format(('Grass baling - %s / %.2f ha\n%s\nMowing > Windrowing > Square baling\n\nFirst arrival: %s\nAttendance: %s\nAll three stages: '
+        .. '%s\nAttendance premium: %s\nTOTAL PAID NOW: %s\n\nEquipment changes automatically after each successful stage. One crew slot is used '
+        .. 'throughout. Fuel / DEF is charged after each stage.\nUnstarted later stages are refunded if you end early.\n\nBaling follows '
+        .. 'recorded windrow waypoints, with progress saved between sessions. At the end choose Manual cleanup or Finish and unload. Bales stay '
+        .. 'on the field; no wrapping, collection or tedding.\n\nConfirm booking?'),tostring(q.fieldName),q.areaHa or 0,
+        self:getHarvesterPackage(q.harvesterPackageId).title,arrival,q.startOption.title,self:formatMoney(q.baseHarvesting),self:formatMoney(q.startPremium),self:formatMoney(q.price))
 end
 function root:advanceGrassChain(job)
     local stage=self:getGrassChainStage(job)
@@ -96,7 +101,8 @@ function root:advanceGrassChain(job)
     self:cleanupActiveJob(true,job)
     self.activeBooking=booking
     self:refreshWorkOrders()
-    self:showContractorUiMessage(string.format('Grass baling - %s: %s finished. %s is next. Remaining prepaid work: %s. Fuel / DEF for this stage: %s.',tostring(job.fieldName),names[stage],names[stage+1],self:formatMoney(remaining),self:formatMoney(fuel)))
+    self:showContractorUiMessage(string.format('Grass baling - %s: %s finished. %s is next. Remaining prepaid work: %s. Fuel / DEF for this stage: %s.',
+        tostring(job.fieldName),names[stage],names[stage+1],self:formatMoney(remaining),self:formatMoney(fuel)))
     return true
 end
 -- Old builds must reject a linked order, including stage 1, rather than load
@@ -115,9 +121,9 @@ function root:savePersistenceToXML(xml,key)
     end
     return result
 end
-local load=root.loadPersistenceFromXML
+local previousLoadPersistenceFromXML=root.loadPersistenceFromXML
 function root:loadPersistenceFromXML(xml,key)
-    if xml==nil or key==nil or xml:getInt(key..'.workOrders#schemaVersion')~=6 then return load(self,xml,key) end
+    if xml==nil or key==nil or xml:getInt(key..'.workOrders#schemaVersion')~=6 then return previousLoadPersistenceFromXML(self,xml,key) end
     local base=xml:getInt(key..'.grassChain#baseSchema')
     if base~=2 and base~=3 and base~=5 then self.persistenceRecoveryError='Invalid grass-work save envelope';return end
     local proxy=setmetatable({getInt=function(_,name,default)
@@ -127,7 +133,7 @@ function root:loadPersistenceFromXML(xml,key)
         if type(xml[name])=='function' then return function(_,...)return xml[name](xml,...)end end
         return xml[name]
     end})
-    return load(self,proxy,key)
+    return previousLoadPersistenceFromXML(self,proxy,key)
 end
 for _,method in ipairs({'confirmEndActiveJobFromUi','confirmCancelActiveJobFromUi'}) do
     local original=root[method]
@@ -140,7 +146,8 @@ for _,method in ipairs({'confirmEndActiveJobFromUi','confirmCancelActiveJobFromU
         local function act(target,yes)
             if yes and target.activeJob==record then target:showContractorUiMessage(target[command](target)) end
         end
-        local text='End this grass-baling order? No later stages will start. Unstarted later stages refunded: '..self:formatMoney(self:getGrassChainUnusedValue(record))..'. The current stage stays paid. Baling equipment unloads before collection.'
+        local text='End this grass-baling order? No later stages will start. Unstarted later stages refunded: '..self:formatMoney(self:getGrassChainUnusedValue(record))
+            ..'. The current stage stays paid. Baling equipment unloads before collection.'
         if YesNoDialog~=nil and YesNoDialog.show~=nil then YesNoDialog.show(act,self,text,'End grass-baling order')
         else act(self,true) end
     end
@@ -184,7 +191,8 @@ end
 function root:getGrassChainStatus(record)
     local stage=self:getGrassChainStage(record)
     if stage==nil then return '' end
-    return string.format('Grass baling | Stage %d/3: %s\nMowing > Windrowing > Baling\nCurrent and later work prepaid: %s\nUnstarted later stages refundable: %s\nFuel / DEF charged separately per stage.',stage,names[stage],self:formatMoney(record.price or 0),self:formatMoney(self:getGrassChainUnusedValue(record)))
+    return string.format(('Grass baling | Stage %d/3: %s\nMowing > Windrowing > Baling\nCurrent and later work prepaid: %s\nUnstarted later stages refundable: '
+        .. '%s\nFuel / DEF charged separately per stage.'),stage,names[stage],self:formatMoney(record.price or 0),self:formatMoney(self:getGrassChainUnusedValue(record)))
 end
 for _,method in ipairs({'getActiveContractDialogText','getPendingBookingDialogText'}) do
     local original=root[method]

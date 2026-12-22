@@ -4,7 +4,7 @@
 ]]
 
 ContractorHarvesting = {}
-ContractorHarvesting.MOD_VERSION = "3.0.2.0"
+ContractorHarvesting.MOD_VERSION = "3.0.2.1"
 -- Harvest algorithms are unchanged; retain their existing save-state compatibility.
 ContractorHarvesting.HARVEST_STATE_VERSION = "2.2.2"
 ContractorHarvesting.MOD_DIRECTORY = g_currentModDirectory or ""
@@ -1622,7 +1622,8 @@ function ContractorHarvesting:savePersistenceToXML(xmlFile, key)
         xmlFile:setFloat(returnKey .. "#totalOverrunCharge", state.totalOverrunCharge or 0)
         xmlFile:setFloat(returnKey .. "#lastBlockedWarningDayTime", state.lastBlockedWarningDayTime or self:getCurrentDayTimeMs())
         xmlFile:setString(returnKey .. "#reason", tostring(state.reason or "harvester finished"))
-        chLog("[SupportReturn] Saved support return state remaining=%s overrun=%s total=£%d", self:formatDuration(state.remainingMs or 0), tostring(state.overrunActive == true), math.floor((state.totalOverrunCharge or 0) + 0.5))
+        chLog("[SupportReturn] Saved support return state remaining=%s overrun=%s total=£%d", self:formatDuration(state.remainingMs or 0),
+            tostring(state.overrunActive == true), math.floor((state.totalOverrunCharge or 0) + 0.5))
     end
 end
 
@@ -1671,7 +1672,8 @@ function ContractorHarvesting:loadPersistenceFromXML(xmlFile, key)
             totalOverrunCharge = xmlFile:getFloat(returnKey .. "#totalOverrunCharge", 0),
             lastBlockedWarningDayTime = self:getCurrentDayTimeMs()
         }
-        chLog("[SupportReturn] Restored support return state remaining=%s overrun=%s total=£%d", self:formatDuration(self.supportReturnState.remainingMs or 0), tostring(self.supportReturnState.overrunActive == true), math.floor((self.supportReturnState.totalOverrunCharge or 0) + 0.5))
+        chLog("[SupportReturn] Restored support return state remaining=%s overrun=%s total=£%d", self:formatDuration(self.supportReturnState.remainingMs or 0),
+            tostring(self.supportReturnState.overrunActive == true), math.floor((self.supportReturnState.totalOverrunCharge or 0) + 0.5))
     end
 
     local activeKey = key .. ".activeContractor"
@@ -2174,7 +2176,8 @@ function ContractorHarvesting:createBookingFromQuote(quote)
     self:ensureWorkOrderIdentity(booking)
     table.insert(self.queuedBookings, booking)
     self:refreshWorkOrders()
-    Logging.info("[ContractorHarvesting] Booked #%s: farmland=%s field=%s farm=%s", tostring(booking.bookingId), tostring(booking.fieldIdOrIndex), tostring(booking.fieldName), tostring(booking.farmId))
+    Logging.info("[ContractorHarvesting] Booked #%s: farmland=%s field=%s farm=%s", tostring(booking.bookingId), tostring(booking.fieldIdOrIndex),
+        tostring(booking.fieldName), tostring(booking.farmId))
     local packageTitle = quote.harvesterPackage ~= nil and quote.harvesterPackage.title or tostring(quote.harvesterPackageId)
     local startTitle = quote.startOption ~= nil and quote.startOption.title or tostring(quote.startOptionId)
     local message = string.format(
@@ -2664,7 +2667,8 @@ Cancel this booking?
 %s
 Cancellation charge: %s%s
 Refund due: %s]],
-            cancellationQuote.accessBlocked and "Field access unavailable: full refund." or (rainProtected and "Rain detected: cancellation charge waived." or "No rain detected: normal cancellation terms apply."),
+            cancellationQuote.accessBlocked and "Field access unavailable: full refund." or (rainProtected and "Rain detected: cancellation charge waived."
+                or "No rain detected: normal cancellation terms apply."),
             self:formatMoney(cancellationFee),
             cancellationQuote.accessBlocked and " (access unavailable)" or (rainProtected and " (rain protection)" or " (25% of invoice)"),
             self:formatMoney(refund)
@@ -3128,7 +3132,8 @@ end
 function ContractorHarvesting:buildQuoteFromArgs(fieldArg, arg2, arg3, arg4, arg5, arg6)
     local id = tonumber(fieldArg)
     if id == nil then
-        return nil, "Usage: chQuoteContractor <fieldIdOrIndex> [swath|chop] [small|medium|large|forage] [emergency|priority|standard|flexible] [realistic|slow|standardSpeed|fast] [none|cartMedium|cartLarge]"
+        return nil, ("Usage: chQuoteContractor <fieldIdOrIndex> [swath|chop] [small|medium|large|forage] [emergency|priority|standard|flexible] "
+            .. "[realistic|slow|standardSpeed|fast] [none|cartMedium|cartLarge]")
     end
 
     local field = self:getFieldByIdOrIndex(id)
@@ -3253,7 +3258,8 @@ function ContractorHarvesting:confirmEndActiveJobFromUi(workOrderId)
 
 Use this when the AI worker has left, contractor equipment has become stranded, or a small unworkable crop patch prevents automatic completion.
 
-The contractor harvester and header will be removed. The existing service charge and waiting charges are unchanged. No cancellation or final fuel/DEF charge will be added. Any crop still inside the contractor harvester will be lost.]], tostring(job.fieldName or "field"))
+The contractor harvester and header will be removed. The existing service charge and waiting charges are unchanged. ]]
+        .. [[No cancellation or final fuel/DEF charge will be added. Any crop still inside the contractor harvester will be lost.]], tostring(job.fieldName or "field"))
     if YesNoDialog ~= nil and YesNoDialog.show ~= nil then
         YesNoDialog.show(function(target, yes) target:onEndActiveJobDialogYesNo(yes, workOrderId) end, self, text, "End contractor job")
     else
@@ -3570,7 +3576,8 @@ function ContractorHarvesting:consoleCommandShowHireSpawn()
     end
 
     self:refreshHireSpawnMarker()
-    return string.format("Custom hire equipment spawn: %.1f, %.1f from %s. Visual marker is shown when contractor equipment is not present.", spawn.x or 0, spawn.z or 0, tostring(spawn.source or "manual"))
+    return string.format("Custom hire equipment spawn: %.1f, %.1f from %s. Visual marker is shown when contractor equipment is not present.",
+        spawn.x or 0, spawn.z or 0, tostring(spawn.source or "manual"))
 end
 
 function ContractorHarvesting:consoleCommandListHarvesterPackages()
@@ -4300,7 +4307,9 @@ function ContractorHarvesting:updateSupportReturnTimer(dt)
         elseif state.remainingRealMs > 0 then
             if state.realGraceWarningSent ~= true then
                 state.realGraceWarningSent = true
-                self:notifySupportReturn(string.format("The in-game collection window has elapsed, but overrun charges remain suspended for another %.0f real minutes so you can empty the trailer.", math.ceil(state.remainingRealMs / 60000)))
+                self:notifySupportReturn(string.format(
+                    "The in-game collection window has elapsed, but overrun charges remain suspended for another %.0f real minutes so you can empty the trailer.",
+                    math.ceil(state.remainingRealMs / 60000)))
             end
         else
             state.overrunActive = true
@@ -4395,7 +4404,8 @@ function ContractorHarvesting:loadVehicle(xmlFilename, x, z, yRot, role, y, spaw
     data:setPosition(x, y, z, 0.45)
     data:setRotation(0, yRot or 0, 0)
 
-    data:load(ContractorHarvesting.onVehicleLoaded, ContractorHarvesting, { job = job, operationId = job.operationId, generation = job.executionGeneration, role = role, xmlFilename = xmlFilename, spawnSource = spawnSource })
+    data:load(ContractorHarvesting.onVehicleLoaded, ContractorHarvesting, { job = job, operationId = job.operationId, generation = job.executionGeneration,
+        role = role, xmlFilename = xmlFilename, spawnSource = spawnSource })
     return true
 end
 
@@ -5314,7 +5324,8 @@ function ContractorHarvestingMapFrameExtension.onLoadMapFinished(self, superFunc
     superFunc(self)
 end
 
-function ContractorHarvestingMapFrameExtension.setMapInputContext(self, superFunc, enterVehicleActive, resetVehicleActive, sellVehicleActive, visitPlaceActive, setMarkerActive, removeMarkerActive, buyFarmlandActive, sellFarmlandActive, manageActive)
+function ContractorHarvestingMapFrameExtension.setMapInputContext(self, superFunc, enterVehicleActive, resetVehicleActive, sellVehicleActive,
+    visitPlaceActive, setMarkerActive, removeMarkerActive, buyFarmlandActive, sellFarmlandActive, manageActive)
     if InGameMenuMapFrame ~= nil and InGameMenuMapFrame.ACTIONS ~= nil and InGameMenuMapFrame.ACTIONS.CONTRACTOR_HARVESTING ~= nil and self.contextActions ~= nil then
         local action = self.contextActions[InGameMenuMapFrame.ACTIONS.CONTRACTOR_HARVESTING]
         if action ~= nil then

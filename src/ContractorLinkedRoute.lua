@@ -165,7 +165,7 @@ local function restoreRoute(xml,path)
     if not field:loadFromXML(typed,path..'.field') then return nil end
     return snapshot(settings,field)
 end
-local load=root.loadPersistenceFromXML
+local previousLoadPersistenceFromXML=root.loadPersistenceFromXML
 function root:loadPersistenceFromXML(xml,key)
     if xml~=nil and xml:getInt(key..'.workOrders#schemaVersion')==7 then
         local base=xml:getInt(key..'.linkedRoutes#baseSchema')
@@ -179,7 +179,7 @@ function root:loadPersistenceFromXML(xml,key)
             return actual[name]
         end})
     end
-    local result=load(self,xml,key)
+    local result=previousLoadPersistenceFromXML(self,xml,key)
     if self.workerOwner~=nil or self.persistenceRecoveryError~=nil or xml==nil then return result end
     self.linkedWindrowRoutes={}
     local count=xml:getInt(key..'.linkedRoutes#count',0)

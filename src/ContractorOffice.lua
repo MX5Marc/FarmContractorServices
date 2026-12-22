@@ -61,7 +61,8 @@ end
 function root:showContractorOffice(fieldId)
     local m = manager(self)
     local rows = m:getOfficeSnapshot()
-    local text = string.format("Active jobs: %d   Bookings: %d   Hired sets: %d\nTwo fieldwork crews can work together. Select a section to manage your farm's work.", #rows.active,#rows.bookings,#rows.hires)
+    local text = string.format("Active jobs: %d   Bookings: %d   Hired sets: %d\nTwo fieldwork crews can work together. Select a section to manage your farm's work.",
+        #rows.active,#rows.bookings,#rows.hires)
     if m.persistenceRecoveryError ~= nil then text = "Recovery needs attention: " .. m.persistenceRecoveryError end
     dialog("Contractor Office", text,
         {"Active jobs ("..#rows.active..")", "Bookings ("..#rows.bookings..")", "Hired equipment ("..#rows.hires..")", "Book a field", "Refresh", "Close"},
@@ -85,7 +86,8 @@ function root:showOfficeList(kind, page)
         local row = rows[index]
         if kind == "hires" then
             local data = row.hire or row.saved
-            add(string.format("Crew %d - %s%s",row.crew,tostring(data.packageTitle or data.packageId or data.supportPackageId or "Equipment"),row.saved ~= nil and " (recovering)" or ""), function() m:showOfficeHire(row,page) end)
+            add(string.format("Crew %d - %s%s",row.crew,tostring(data.packageTitle or data.packageId or data.supportPackageId or "Equipment"),
+                row.saved ~= nil and " (recovering)" or ""), function() m:showOfficeHire(row,page) end)
         else
             local label = field(row.record).." - "..status(row.record,row.state)
             if kind == "active" then label=label.." - "..progress(row.record)
@@ -98,7 +100,8 @@ function root:showOfficeList(kind, page)
     add("Refresh",function() m:showOfficeList(kind,page) end)
     add("Office",function() m:showContractorOffice() end)
     local titles={active="Active jobs",bookings="Bookings",hires="Hired equipment"}
-    dialog("Contractor Office - "..titles[kind],#rows==0 and "Nothing in this section. Use Office to book a field." or string.format("Page %d of %d. Select an entry for details and controls.",page,pages),labels,actions)
+    dialog("Contractor Office - "..titles[kind],#rows==0 and "Nothing in this section. Use Office to book a field."
+        or string.format("Page %d of %d. Select an entry for details and controls.",page,pages),labels,actions)
 end
 
 function root:showOfficeOrder(id, kind, page)
@@ -125,7 +128,8 @@ function root:showOfficeOrder(id, kind, page)
     if active then
         add("Full contract details",function() current(function(o) o:showContractorInfoDialog("Contract details",o:getActiveContractDialogText(record)) end) end)
         if record.state=="PAUSED" then add("Retry contractor",function() current(function() m:showContractorUiMessage(m:consoleCommandRetryWorkOrder(id)) end) end)
-        elseif record.state=="RUNNING" or record.recoveredUnloadWait~=nil then add("Pause contractor",function() current(function() m:showContractorUiMessage(m:pauseWorkOrderForRecovery(id)) end) end) end
+        elseif record.state=="RUNNING" or record.recoveredUnloadWait~=nil then add("Pause contractor",
+            function() current(function() m:showContractorUiMessage(m:pauseWorkOrderForRecovery(id)) end) end) end
         add("End job without charge",function() current(function(o) o:confirmEndActiveJobFromUi(id) end) end)
         add("Cancel job",function() current(function(o) o:confirmCancelActiveJobFromUi(id) end) end)
     elseif booked then
@@ -204,9 +208,9 @@ function root:savePersistenceToXML(xml,key)
     end
     return ok
 end
-local load = root.loadPersistenceFromXML
+local previousLoadPersistenceFromXML = root.loadPersistenceFromXML
 function root:loadPersistenceFromXML(xml,key)
-    load(self,xml,key)
+    previousLoadPersistenceFromXML(self,xml,key)
     if self~=root or xml==nil or key==nil or self.persistenceRecoveryError~=nil then return end
     local names={}
     for index=0,math.min(1000,math.max(0,xml:getInt(key..".office#count",0)))-1 do
