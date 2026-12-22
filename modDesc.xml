@@ -6,7 +6,9 @@
         <en>Farm Contractor Services</en>
     </title>
     <description>
-        <en><![CDATA[Book contractors to work your fields in single-player. Select a field on the map and choose Hire contractor. In the Contractor Office, book a crew for today or up to seven days ahead. Two crews can work at once.
+        <en><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
+
+Book contractors to work your fields in single-player. Select a field on the map and choose Hire contractor. In the Contractor Office, book a crew for today or up to seven days ahead. Two crews can work at once.
 
 Choose equipment for cultivation, ploughing, sowing, spreading, harvesting or grass work. Link mowing, windrowing and square baling in one order. Baling is experimental. Leave turning space and collect the bales yourself.
 
@@ -14,7 +16,9 @@ Pay directly or use Realistic Farm Administration for service invoices. Seed, fe
 
 Changelog 3.0.2.1
 - Updated the mod icon and clarified contractor bookings, billing and baling limits.]]></en>
-        <de><![CDATA[Buche im Einzelspielermodus Lohnunternehmen für deine Felder. Wähle ein Feld auf der Karte und klicke auf „Hire contractor“. Im Büro kannst du den Einsatz für heute oder bis zu sieben Tage im Voraus planen. Zwei Teams können gleichzeitig arbeiten.
+        <de><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
+
+Buche im Einzelspielermodus Lohnunternehmen für deine Felder. Wähle ein Feld auf der Karte und klicke auf „Hire contractor“. Im Büro kannst du den Einsatz für heute oder bis zu sieben Tage im Voraus planen. Zwei Teams können gleichzeitig arbeiten.
 
 Wähle Geräte zum Grubbern, Pflügen, Säen, Streuen, Ernten oder für die Grünlandarbeit. Mähen, Schwaden und Quaderballenpressen lassen sich verbinden. Das Pressen ist experimentell. Plane Platz zum Wenden ein und sammle die Ballen selbst ein.
 
@@ -22,7 +26,9 @@ Bezahle direkt oder nutze Realistic Farm Administration für Rechnungen. Saatgut
 
 Changelog 3.0.2.1
 - Mod-Symbol aktualisiert und Buchungen, Abrechnung und Grenzen beim Ballenpressen erläutert.]]></de>
-        <fr><![CDATA[En solo, engagez une entreprise pour vos travaux agricoles. Sélectionnez un champ sur la carte et choisissez « Hire contractor ». Au bureau, réservez une équipe pour aujourd’hui ou jusqu’à sept jours à l’avance. Deux équipes peuvent travailler en même temps.
+        <fr><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
+
+En solo, engagez une entreprise pour vos travaux agricoles. Sélectionnez un champ sur la carte et choisissez « Hire contractor ». Au bureau, réservez une équipe pour aujourd’hui ou jusqu’à sept jours à l’avance. Deux équipes peuvent travailler en même temps.
 
 Choisissez le matériel de travail du sol, labour, semis, épandage, récolte ou fenaison. Regroupez la fauche, l’andainage et le pressage de balles carrées en une commande. Le pressage est expérimental. Prévoyez de la place pour les demi-tours et ramassez les balles vous-même.
 
@@ -82,4 +88,56 @@ Changelog 3.0.2.1
     <storeItems>
         <storeItem xmlFilename="vehicles/contractorSquareBaler.xml" />
     </storeItems>
+<!--
+Derwen Modding Licence v1.0
+Mod for Farming Simulator
+
+Copyright (c) Derwen Modding. All rights reserved except as set out below.
+
+Scope
+This licence covers only original material that Derwen Modding has the
+right to license in this mod and its accompanying documentation. It gives
+you a free, non-exclusive licence for the uses below.
+
+What you may do
+- Install and play the mod in Farming Simulator, keep backups and make
+  private edits for your own use.
+- Use the mod in multiplayer where supported, including putting a copy
+  on a server to run the game. Ask players to download their own copies
+  from an official source. This does not authorise a download mirror.
+- Share screenshots, streams, reviews and videos of your gameplay,
+  subject to the applicable GIANTS terms.
+- Link to the official download. A map may list the mod as a separate
+  dependency that players obtain themselves.
+
+What needs prior written permission from Derwen Modding
+- Sharing, distributing, re-uploading or mirroring the mod or its files,
+  even free of charge. This includes repacks, mod packs and server
+  download bundles.
+- Sharing or publishing edited versions, ports, translations, conversions
+  or derivatives. Permission for private edits does not cover sharing them.
+- Including any part of the mod in a map or another project, or extracting,
+  copying or reusing its scripts, code, models, textures, sounds, artwork,
+  configuration or documentation for that purpose.
+- Removing or obscuring credits, copyright notices or this licence.
+  Do not claim someone else's work as your own.
+
+Keep the mod free. Selling the mod, charging for access or otherwise
+exploiting it commercially requires prior written permission from Derwen
+Modding and all other necessary permissions, including those of GIANTS.
+
+Rights that remain in place
+This is an independent mod by Derwen Modding. GIANTS Software retains
+its rights in Farming Simulator. Other creators retain their rights in
+their contributions. Their separate licences, credits and permissions
+continue to apply. This licence does not limit any rights already granted
+to GIANTS, distribution platforms or others. It does not override GIANTS'
+terms, restrict independent work on similar ideas or limit rights and
+exceptions that applicable law does not allow us to exclude.
+
+For permission, contact Derwen Modding through an official mod page.
+Identify the mod, version, files and intended use. Credit alone does
+not replace permission.
+https://derwen-modding.itch.io/
+-->
 </modDesc>

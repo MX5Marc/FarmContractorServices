@@ -2,7 +2,7 @@
 
 [Illustrated player guide](docs/Farm-Contractor-Services-Player-Guide.pdf) · [Derwen Modding downloads](https://github.com/MX5Marc/Derwen-Modding-Downloads/releases)
 
-**Farming Simulator 25 · PC · Single-player**
+**Mod for Farming Simulator** · FS25 · PC · Single-player
 
 Book a crew today or plan fieldwork up to seven days ahead. Two crews can work at the same time. Choose the machinery and the timing for cultivation, ploughing, sowing, spreading, harvesting or grass work.
 
@@ -32,10 +32,14 @@ Download **`FS25_DM_FarmContractorServices.zip`** from **Assets**. Keep it zippe
 
 The illustrated **`Farm-Contractor-Services-Player-Guide.pdf`** is a separate download. Only the mod ZIP goes in the mods folder.
 
-*Derwen Modding*
+### Use and sharing
+
+You can play, make private edits and share gameplay videos. Multiplayer use is welcome where supported. Please share the official download link. Get written permission before redistributing files, publishing edits, bundling the mod with a map or reusing scripts or assets. Third-party rights remain in place.
+
+Read the [Derwen Modding Licence v1.0](LICENSE.txt) or see the end of `modDesc.xml` in the ZIP.
 
 ## Packaging
 
 From the repository root, run `git archive --format=zip -o ../FS25_DM_FarmContractorServices.zip HEAD`. The archive contains the game files with `modDesc.xml` at the root. Upload the PDF separately.
 
-The 3.0.2.1 package passed 13 of 14 GIANTS Test Runner 0.9.24 groups with zero package warnings. PublicLuaCheck flagged 77 protected calls. These remain in place to handle failures, including errors from optional integrations. The checks included GIANTS Editor 10.0.14. Gameplay testing remains separate.
+The 3.0.2.1 package passed 14 of 15 GIANTS Test Runner 0.9.24 groups with zero package warnings. PublicLuaCheck flagged 77 protected calls. These remain in place to handle failures, including errors from optional integrations. The checks included GIANTS Editor 10.0.14. Gameplay testing remains separate.
