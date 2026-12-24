@@ -16,3 +16,5 @@
 /docs export-ignore
 /tests export-ignore
 /LICENSE.txt export-ignore
+
+/.github export-ignore
